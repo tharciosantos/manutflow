@@ -122,7 +122,7 @@ Schema versionado em [`supabase/migrations`](supabase/migrations). O runbook de 
 
 | Método | Rota | Descrição |
 |---|---|---|
-| `GET` | `/api/health` | Verificação de disponibilidade do serviço |
+| `GET` | `/api/health` | Consulta `public.keep_alive` (service role); `503` se o banco ou as variáveis falharem |
 | `GET` | `/api/dashboard-summary` | Totais, prazos, ordens urgentes e gráfico mensal |
 | `GET` | `/api/equipments` | Listagem paginada com filtros e busca |
 | `POST` | `/api/equipments` | Cadastro de equipamento |
@@ -237,7 +237,7 @@ O Next.js lê tanto `.env` quanto `.env.local` — use o que preferir.
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anonima
-SUPABASE_SERVICE_ROLE_KEY=sua-service-role-key  # apenas no servidor: upload e remoção de fotos
+SUPABASE_SERVICE_ROLE_KEY=sua-service-role-key  # apenas no servidor: upload, remoção de fotos e healthcheck
 DEMO_EMAIL=demo@manutflow.com                   # conta usada pelo botão de demonstração
 DEMO_PASSWORD=sua-senha-demo                    # apenas server-side; sem ela a rota responde 503
 CRON_SECRET=seu-segredo-cron                    # apenas server-side; sem ela /api/cron/keep-alive responde 503
@@ -267,7 +267,7 @@ npm run lint          # ESLint
 npm run build         # build de produção
 ```
 
-**Suíte de testes:** 294 testes automatizados em 30 arquivos, cobrindo rotas de API, autenticação, cálculos de SLA, rate limiting, storage e componentes de interface.
+**Suíte de testes:** 296 testes automatizados em 30 arquivos, cobrindo rotas de API, autenticação, cálculos de SLA, rate limiting, storage e componentes de interface.
 
 ---
 

@@ -1,0 +1,44 @@
+name: DB Keep-Alive
+
+# Backup independente do Vercel Cron: abre uma conexão real no PostgreSQL do
+# Supabase para que o projeto Free Tier não seja pausado por inatividade.
+# Roda diariamente às 04:00 UTC e pode ser disparado manualmente na aba Actions
+# (necessário para validar a configuração sem esperar a janela diária).
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-keepalive
+  cancel-in-progress: false
+
+jobs:
+  keepalive:
+    name: Ping PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Verificar presença do segredo DATABASE_URL
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          if [ -z "$DATABASE_URL" ]; then
+            echo "::error::Segredo DATABASE_URL ausente. Configure em Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+          echo "Segredo DATABASE_URL presente."
+
+      - name: Executar SELECT 1 no PostgreSQL
+        env:
+          # A connection string do Supabase vem com ?sslmode=...&pgbouncer=...;
+          # o psql recebe apenas o prefixo para não interpretar esses parâmetros.
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          psql "${DATABASE_URL%%\?*}" -v ON_ERROR_STOP=1 -c 'SELECT 1;'
+          echo "Conexão ao banco registrada em $(date -u +'%Y-%m-%dT%H:%M:%SZ')."

@@ -139,6 +139,72 @@ Vale registrar também um limite conhecido: o rate limiting é em memória, por 
 
 ---
 
+## Como Executar Localmente
+
+### Pré-requisitos
+
+- Node.js 22.23.4+ (mínimo em `engines` no `package.json`)
+- Projeto Supabase configurado
+
+### Passo a passo
+
+```bash
+# 1. Clonar o repositório
+git clone https://github.com/tharciosantos/manutflow.git
+cd manutflow
+
+# 2. Instalar dependências
+npm install
+
+# 3. Configurar variáveis de ambiente
+cp .env.example .env.local        # Linux/macOS
+Copy-Item .env.example .env.local # PowerShell
+
+# 4. Iniciar servidor de desenvolvimento
+npm run dev                       # http://localhost:3000
+```
+
+O Next.js lê tanto `.env` quanto `.env.local` — use o que preferir.
+
+### Variáveis de Ambiente
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anonima
+SUPABASE_SERVICE_ROLE_KEY=sua-service-role-key  # apenas no servidor: upload, remoção de fotos e healthcheck
+DEMO_EMAIL=demo@manutflow.com                   # conta usada pelo botão de demonstração
+DEMO_PASSWORD=sua-senha-demo                    # apenas server-side; sem ela a rota responde 503
+CRON_SECRET=seu-segredo-cron                    # apenas server-side; sem ela /api/cron/keep-alive responde 503
+NEXT_PUBLIC_SITE_URL=https://manutflow.vercel.app  # opcional: base de canonical/OG/robots (padrão do app)
+```
+
+`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` são obrigatórias: `getSupabaseEnv()` (`src/lib/supabase/env.ts`) lança erro nomeando a variável que faltou quando ela está ausente, vazia ou ainda com o valor de exemplo do `.env.example`, e o proxy responde `503` com log estruturado.
+
+### Banco de dados em um projeto novo
+
+```bash
+supabase link --project-ref <PROJECT_REF>
+supabase db push        # aplica supabase/migrations
+```
+
+Detalhes e verificação em [`supabase/README.md`](supabase/README.md).
+
+---
+
+## Qualidade & Testes
+
+```bash
+npm run test          # todos os testes (Vitest)
+npm run test:watch    # modo watch
+npx tsc --noEmit      # checagem estática de tipos
+npm run lint          # ESLint
+npm run build         # build de produção
+```
+
+**Suíte de testes:** 296 testes automatizados em 30 arquivos, cobrindo rotas de API, autenticação, cálculos de SLA, rate limiting, storage e componentes de interface.
+
+---
+
 ## Páginas & Rotas
 
 | Rota | Acesso | Descrição |
@@ -223,67 +289,3 @@ manutflow/
 ```
 
 ---
-
-## Como Executar Localmente
-
-### Pré-requisitos
-
-- Node.js 22.23.4+ (mínimo em `engines` no `package.json`)
-- Projeto Supabase configurado
-
-### Passo a passo
-
-```bash
-# 1. Clonar o repositório
-git clone https://github.com/tharciosantos/manutflow.git
-cd manutflow
-
-# 2. Instalar dependências
-npm install
-
-# 3. Configurar variáveis de ambiente
-cp .env.example .env.local        # Linux/macOS
-Copy-Item .env.example .env.local # PowerShell
-
-# 4. Iniciar servidor de desenvolvimento
-npm run dev                       # http://localhost:3000
-```
-
-O Next.js lê tanto `.env` quanto `.env.local` — use o que preferir.
-
-### Variáveis de Ambiente
-
-```env
-NEXT_PUBLIC_SUPABASE_URL=https://seu-projeto.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=sua-chave-anonima
-SUPABASE_SERVICE_ROLE_KEY=sua-service-role-key  # apenas no servidor: upload, remoção de fotos e healthcheck
-DEMO_EMAIL=demo@manutflow.com                   # conta usada pelo botão de demonstração
-DEMO_PASSWORD=sua-senha-demo                    # apenas server-side; sem ela a rota responde 503
-CRON_SECRET=seu-segredo-cron                    # apenas server-side; sem ela /api/cron/keep-alive responde 503
-NEXT_PUBLIC_SITE_URL=https://manutflow.vercel.app  # opcional: base de canonical/OG/robots (padrão do app)
-```
-
-`NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` são obrigatórias: `getSupabaseEnv()` (`src/lib/supabase/env.ts`) lança erro nomeando a variável que faltou quando ela está ausente, vazia ou ainda com o valor de exemplo do `.env.example`, e o proxy responde `503` com log estruturado.
-
-### Banco de dados em um projeto novo
-
-```bash
-supabase link --project-ref <PROJECT_REF>
-supabase db push        # aplica supabase/migrations
-```
-
-Detalhes e verificação em [`supabase/README.md`](supabase/README.md).
-
----
-
-## Qualidade & Testes
-
-```bash
-npm run test          # todos os testes (Vitest)
-npm run test:watch    # modo watch
-npx tsc --noEmit      # checagem estática de tipos
-npm run lint          # ESLint
-npm run build         # build de produção
-```
-
-**Suíte de testes:** 296 testes automatizados em 30 arquivos, cobrindo rotas de API, autenticação, cálculos de SLA, rate limiting, storage e componentes de interface.

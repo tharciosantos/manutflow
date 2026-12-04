@@ -80,8 +80,8 @@ ser rotacionada sem redeploy. A rota aceita 5 tentativas por IP por minuto e res
 ### Landing Page e Dashboard
 
 <p align="center">
-  <img src="previews/preview-landing.png" alt="Landing page do ManutFlow com apresentação e simulador interativo de ordens" width="800" />
-  <img src="previews/preview-dashboard.png" alt="Dashboard do ManutFlow com indicadores de equipamentos, prazos e gráfico" width="800" />
+  <img src="public/previews/preview-landing.png" alt="Landing page do ManutFlow com apresentação e simulador interativo de ordens" width="800" />
+  <img src="public/previews/preview-dashboard.png" alt="Dashboard do ManutFlow com indicadores de equipamentos, prazos e gráfico" width="800" />
 </p>
 
 ---

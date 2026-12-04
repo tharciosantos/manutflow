@@ -136,3 +136,90 @@ select count(*) filter (where h.cnt = 1) as com_um,
 
 O bloco de rollback está comentado no fim de `0001_rls_hardening.sql`. Use apenas
 em emergência: reabre o vazamento.
+
+## Keep-Alive — por que o banco não pode ficar 7 dias parado
+
+O projeto Supabase do ManutFlow está no **Free Tier**, que pausa automaticamente o
+projeto após **7 dias sem nenhuma conexão** ao banco. Este documento registra as
+vias de atividade que existem hoje, por que elas são assim e o que não pode ser
+alterado sem reavaliar o risco.
+
+### As vias de atividade
+
+São duas, de propósito independentes. Cada uma sozinha basta para manter o banco
+ativo; o desenho assumiu que uma delas pode ficar muda por um tempo.
+
+| Via | Onde está | Frequência | Agendado por |
+|---|---|---|---|
+| Vercel Cron → `GET /api/cron/keep-alive` | `vercel.json` | `0 12 * * *` (12:00 UTC) | Infraestrutura da Vercel |
+| GitHub Actions → `psql 'SELECT 1'` | `.github/workflows/db-keepalive.yml` | `0 4 * * *` (04:00 UTC) | Runners do GitHub |
+
+Além das duas, toda chamada a `GET /api/health` faz uma leitura em
+`public.keep_alive`, então o monitor externo de uptime também conta como atividade.
+
+### Por que a `DATABASE_URL` do Actions usa a Session Pooler
+
+O secret `DATABASE_URL` do repositório não é env do app: é uma connection string
+PostgreSQL usada pelo `psql` no runner.
+
+| Conexão | Porta | Funciona? | Motivo |
+|---|---|---|---|
+| Direct (`db.<ref>.supabase.co`) | 5432 | Não | Projetos novos nascem IPv6-only e o runner do GitHub não tem rota IPv6 |
+| Transaction Pooler | 6543 | Não | O pgbouncer não mantém a sessão que um `psql` curto precisa |
+| **Session Pooler** (`aws-N-<região>.pooler.supabase.com`, usuário `postgres.<ref>`) | 5432 | **Sim** | É a forma suportada de conectar de fora com IPv4 |
+
+O host do pooler carrega a **região** do projeto. Se o projeto for movido de
+região, o secret precisa ser atualizado — caso contrário a conexão falha.
+
+### O que quebraria em silêncio
+
+1. **Trocar a `DATABASE_URL` para Direct ou Transaction Pooler.** Parece mais
+   limpo, mas o job passa a falhar. Ele falha de forma visível no Actions, mas
+   ninguém olha o Actions todos os dias — na prática, é silencioso.
+2. **Simplificar o `/api/health` de volta para resposta estática.** O healthcheck
+   existe justamente porque a versão antiga respondia `200` sem tocar o banco: o
+   monitor de uptime dava "tudo certo" enquanto o banco podia estar pausado. Se
+   ele deixar de consultar `public.keep_alive`, o alerta volta a ser um falso positivo.
+3. **Remover o `CRON_SECRET` da Vercel.** A rota é *fail-closed*: responde `503`
+   sem a env. Não cai em valor padrão — e o UptimeRobot veria a queda.
+4. **Apagar a tabela `keep_alive`.** `/api/cron/keep-alive` e `/api/health` leem
+   dela. A tabela é técnica (1 linha, sem acesso `anon`/`authenticated`), criada
+   pela migration `0006`.
+
+### Como conferir que está vivo
+
+**Última conexão registrada** — cole no SQL Editor do Supabase. A tabela só tem
+`id = 1`; se o ping parar, o valor de `horas_desde_o_ping` só cresce.
+
+```sql
+SELECT last_ping_at,
+       now() - last_ping_at AS tempo_desde_o_ping,
+       EXTRACT(EPOCH FROM (now() - last_ping_at)) / 3600::numeric AS horas_desde_o_ping
+  FROM public.keep_alive
+ WHERE id = 1;
+```
+
+**Healthcheck em produção:**
+
+```bash
+curl -i https://manutflow.vercel.app/api/health
+# esperado: 200 {"status":"ok","message":"API do Manutflow funcionando","database":"ok"}
+# 503 = banco ou variáveis indisponíveis
+```
+
+**Execuções do backup no GitHub Actions:**
+
+```bash
+gh run list --workflow=db-keepalive.yml --limit 5
+```
+
+Se as últimas execuções estiverem vermelhas, rode o `SELECT` acima: com o Vercel
+Cron ativo ainda há uma via, mas a segunda precisa ser consertada.
+
+### Atraso no Vercel Cron
+
+No plano Free o Vercel Cron **não garante o horário**: a fila pode atrasar. Uma
+execução das 12:00 UTC chegando horas depois não é falha — é a fila. O que importa
+é que ela aconteceu, e isso se confirma pelo `last_ping_at` acima. Se a defasagem
+passar de ~6h de forma recorrente, vale olhar os logs do Cron em
+Project → Cron Jobs no painel da Vercel.

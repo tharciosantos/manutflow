@@ -139,10 +139,14 @@ em emergência: reabre o vazamento.
 
 ## Keep-Alive — por que o banco não pode ficar 7 dias parado
 
-O projeto Supabase do ManutFlow está no **Free Tier**, que pausa automaticamente o
-projeto após **7 dias sem nenhuma conexão** ao banco. Este documento registra as
-vias de atividade que existem hoje, por que elas são assim e o que não pode ser
-alterado sem reavaliar o risco.
+O ManutFlow roda em produção contínua num projeto Supabase do **Free Tier**. Esse
+plano pausa o projeto após **7 dias sem nenhuma conexão** ao banco, e um projeto
+pausado fica fora do ar até ser retomado pelo painel. Como o app permanece aberto
+para demonstração, o desenho abaixo mantém o banco ativo sem depender de um único
+agendador nem de pagar por um plano superior.
+
+Este documento registra as vias de atividade que existem hoje, por que elas são
+assim e o que não pode ser alterado sem reavaliar o risco.
 
 ### As vias de atividade
 

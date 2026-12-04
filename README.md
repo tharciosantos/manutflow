@@ -51,7 +51,7 @@ O ManutFlow foi desenvolvido para equipes operacionais e gestores de manutençã
 - **Validação Server-Side**: tipo, tamanho e enum em todas as rotas, além de verificação de propriedade dos arquivos no Storage.
 - **Rate Limiting**: proteção contra abusos em mutações e uploads (10–30 requisições/min por usuário). Implementado em memória — em ambiente serverless o limite é por instância.
 - **Logging Estruturado**: logger em formato JSON para auditoria técnica.
-- **Headers de Segurança** (AUD-13): CSP, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` e HSTS (só em produção), definidos em `next.config.ts` e aplicados a todas as rotas.
+- **Headers de Segurança**: CSP, `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` e HSTS (só em produção), definidos em `next.config.ts` e aplicados a todas as rotas.
 - **Indexação**: `/robots.txt` e `/sitemap.xml` públicos (só a landing é indexável), com metadata OpenGraph/Twitter e imagem OG gerada em build (`/opengraph-image`). Domínio base configurável por `NEXT_PUBLIC_SITE_URL`.
 
 ---
@@ -79,7 +79,7 @@ O ManutFlow foi desenvolvido para equipes operacionais e gestores de manutençã
 | **Storage** | Supabase Storage | Fotos de equipamentos com controle de permissão |
 | **Gráficos** | Recharts | Gráfico de barras do volume mensal de ordens |
 | **Ícones** | Lucide React | Ícones funcionais |
-| **Testes** | Vitest + Testing Library | 294 testes automatizados em 30 arquivos |
+| **Testes** | Vitest + Testing Library | 296 testes automatizados em 30 arquivos |
 | **Qualidade** | ESLint 9 (Flat Config) | Padronização e análise estática de código |
 
 ---
@@ -209,7 +209,7 @@ ser rotacionada sem redeploy. A rota aceita 5 tentativas por IP por minuto e res
 
 ### Pré-requisitos
 
-- Node.js 20+ (o CI usa a versão 22)
+- Node.js 22.23.4+ (mínimo em `engines` no `package.json`)
 - Projeto Supabase configurado
 
 ### Passo a passo

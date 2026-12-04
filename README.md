@@ -6,6 +6,25 @@ O ManutFlow foi desenvolvido para equipes operacionais e gestores de manutençã
 
 ---
 
+## Demonstração Online
+
+- **Aplicação publicada:** [https://manutflow.vercel.app](https://manutflow.vercel.app)
+- **Repositório oficial:** [https://github.com/tharciosantos/manutflow](https://github.com/tharciosantos/manutflow)
+
+O ManutFlow roda em produção contínua num projeto Supabase do Free Tier e mantém o banco ativo sem custo — o desenho está documentado no [runbook de migrations](supabase/README.md#keep-alive--por-que-o-banco-não-pode-ficar-7-dias-parado).
+
+### Acesso Rápido Demo (1-Clique)
+
+Na tela de login, o botão **"Acessar como Gestor (Demo)"** cria uma sessão para a conta
+`demo@manutflow.com` e entra com ativos, ordens e histórico já cadastrados.
+
+A sessão é criada no servidor por `POST /api/demo-login`, que lê as credenciais de
+`DEMO_EMAIL` / `DEMO_PASSWORD`. A senha não existe no JavaScript do navegador e pode
+ser rotacionada sem redeploy. A rota aceita 5 tentativas por IP por minuto e responde
+`503` quando a variável não está configurada.
+
+---
+
 ## Funcionalidades
 
 ### Página Inicial & Demonstração Interativa (Pública)
@@ -61,8 +80,8 @@ O ManutFlow foi desenvolvido para equipes operacionais e gestores de manutençã
 ### Landing Page e Dashboard
 
 <p align="center">
-  <img src="public/previews/preview-landing.png" alt="Landing page do ManutFlow com apresentação e simulador interativo de ordens" width="800" />
-  <img src="public/previews/preview-dashboard.png" alt="Dashboard do ManutFlow com indicadores de equipamentos, prazos e gráfico" width="800" />
+  <img src="previews/preview-landing.png" alt="Landing page do ManutFlow com apresentação e simulador interativo de ordens" width="800" />
+  <img src="previews/preview-dashboard.png" alt="Dashboard do ManutFlow com indicadores de equipamentos, prazos e gráfico" width="800" />
 </p>
 
 ---
@@ -100,6 +119,23 @@ Schema versionado em [`supabase/migrations`](supabase/migrations). O runbook de 
 - Bucket `equipment-photos` **privado**, com pasta por `user_id`. As imagens são
   servidas por `GET /api/photos/[...path]`, que exige sessão e confere a
   titularidade — não existe mais URL pública do Storage.
+
+O desenho de atividade do banco no Free Tier (as duas vias de keep-alive e por que a `DATABASE_URL` do Actions usa a Session Pooler) está na seção **Keep-Alive** do runbook.
+
+---
+
+## Decisões de Projeto
+
+Quatro escolhas que moldam a arquitetura e que valem uma conversa técnica.
+
+| Decisão | O que foi feito | Por quê |
+|---|---|---|
+| **Isolamento por usuário em duas camadas** | Toda rota filtra por `user_id` e o banco ainda aplica RLS com políticas de dono | Filtro na aplicação pode ser esquecido numa rota nova; a RLS é a segunda barreira que não depende do código da API |
+| **Schema versionado em migrations** | `supabase/migrations` cobre baseline, RLS, RPC, Storage e histórico | O schema nasceu no painel do Supabase, e foi justamente por isso que uma falha de isolamento passou despercebida. Agora toda mudança é SQL revisável |
+| **Bucket privado com proxy autenticado** | `GET /api/photos/[...path]` confere sessão e titularidade; não há URL pública do Storage | A foto de um ativo não vaza por link compartilhado, e a exclusão fica sob controle do dono |
+| **Keep-alive com duas vias independentes** | Vercel Cron diário e GitHub Actions diário, em horários diferentes; `/api/health` consulta o banco de verdade | O projeto roda num Supabase Free Tier, que pausa após 7 dias sem conexão. O healthcheck antigo era estático e dava falso positivo. Ver [`supabase/README.md`](supabase/README.md#keep-alive--por-que-o-banco-não-pode-ficar-7-dias-parado) |
+
+Vale registrar também um limite conhecido: o rate limiting é em memória, por instância. Em serverless não é um limite global — é uma mitigação, não um controle de abuso de rede.
 
 ---
 
@@ -188,23 +224,6 @@ manutflow/
 
 ---
 
-## Demonstração Online
-
-- **Aplicação publicada:** [https://manutflow.vercel.app](https://manutflow.vercel.app)
-- **Repositório oficial:** [https://github.com/tharciosantos/manutflow](https://github.com/tharciosantos/manutflow)
-
-### Acesso Rápido Demo (1-Clique)
-
-Na tela de login, o botão **"Acessar como Gestor (Demo)"** cria uma sessão para a conta
-`demo@manutflow.com` e entra com ativos, ordens e histórico já cadastrados.
-
-A sessão é criada no servidor por `POST /api/demo-login`, que lê as credenciais de
-`DEMO_EMAIL` / `DEMO_PASSWORD`. A senha não existe no JavaScript do navegador e pode
-ser rotacionada sem redeploy. A rota aceita 5 tentativas por IP por minuto e responde
-`503` quando a variável não está configurada.
-
----
-
 ## Como Executar Localmente
 
 ### Pré-requisitos
@@ -257,7 +276,7 @@ Detalhes e verificação em [`supabase/README.md`](supabase/README.md).
 
 ---
 
-## Testes & Qualidade
+## Qualidade & Testes
 
 ```bash
 npm run test          # todos os testes (Vitest)
@@ -268,13 +287,3 @@ npm run build         # build de produção
 ```
 
 **Suíte de testes:** 296 testes automatizados em 30 arquivos, cobrindo rotas de API, autenticação, cálculos de SLA, rate limiting, storage e componentes de interface.
-
----
-
-## Fases Implementadas
-
-| # | Fase | Descrição |
-|:-:|---|---|
-| 0–13 | **Core & Evolução** | CRUD de equipamentos, upload no Storage, filtros combinados, gestão de prazos (SLAs), rate limiting, auditoria e testes automatizados. |
-| 14 | **Modernização Visual & Landing Page** | Landing Page pública com simulador interativo, redesign minimalista B2B e modos claro/escuro. |
-| 15 | **Segurança & Versionamento do Schema** | RLS com políticas de dono, remoção de políticas legadas permissivas, trigger anti-IDOR, validação de titularidade na API e migrations versionadas. |

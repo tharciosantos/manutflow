@@ -4,6 +4,14 @@ name: DB Keep-Alive
 # Supabase para que o projeto Free Tier não seja pausado por inatividade.
 # Roda diariamente às 04:00 UTC e pode ser disparado manualmente na aba Actions
 # (necessário para validar a configuração sem esperar a janela diária).
+#
+# Formato do secret DATABASE_URL: use a **Session Pooler** do Supabase
+# (Connect > Session pooler), porta 5432, usuário `postgres.<ref>`:
+#   postgresql://postgres.<ref>:<senha>@aws-N-<região>.pooler.supabase.com:5432/postgres
+# Não use a Direct connection: projetos novos nascem IPv6-only e o runner fica
+# sem rota. Não use a Transaction Pooler (porta 6543): o pgbouncer não mantém a
+# sessão de um psql curto. O host do pooler carrega a região — se o projeto for
+# movido de região, o secret precisa ser atualizado.
 
 on:
   schedule:
@@ -38,6 +46,7 @@ jobs:
         env:
           # A connection string do Supabase vem com ?sslmode=...&pgbouncer=...;
           # o psql recebe apenas o prefixo para não interpretar esses parâmetros.
+          # O psql usa TLS por padrão no Supabase, então sslmode não é necessário.
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           psql "${DATABASE_URL%%\?*}" -v ON_ERROR_STOP=1 -c 'SELECT 1;'

@@ -186,7 +186,85 @@ export function EquipmentList({
                 </h2>
             </div>
 
-            <div className="grid gap-2.5 md:grid-cols-2">
+            <div className="hidden lg:block overflow-x-auto rounded-lg border border-border bg-surface">
+                <table className="w-full border-collapse text-left">
+                    <thead>
+                        <tr className="border-b border-border bg-surface-subtle/50 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                            <th scope="col" className="px-3.5 py-2.5">Equipamento</th>
+                            <th scope="col" className="px-3.5 py-2.5">Patrimônio</th>
+                            <th scope="col" className="px-3.5 py-2.5">Localização</th>
+                            <th scope="col" className="px-3.5 py-2.5">Status</th>
+                            <th scope="col" className="px-3.5 py-2.5 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border text-xs">
+                        {equipments.map((equipment) => (
+                            <tr
+                                key={equipment.id}
+                                className="transition-colors hover:bg-surface-subtle/40"
+                            >
+                                <td className="px-3.5 py-2.5">
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                        {equipment.photo_url && (
+                                            <EquipmentPhoto
+                                                src={equipment.photo_url}
+                                                alt={equipment.name}
+                                                className="h-8 w-8 shrink-0 rounded-md border border-border object-cover"
+                                            />
+                                        )}
+                                        <Link
+                                            href={`/equipamentos/${equipment.id}`}
+                                            className="font-semibold text-foreground hover:underline truncate max-w-[260px]"
+                                        >
+                                            {equipment.name}
+                                        </Link>
+                                    </div>
+                                </td>
+                                <td className="px-3.5 py-2.5 font-mono text-foreground whitespace-nowrap">
+                                    {equipment.patrimony_code}
+                                </td>
+                                <td className="px-3.5 py-2.5 text-muted max-w-[220px] truncate">
+                                    {equipment.location}
+                                </td>
+                                <td className="px-3.5 py-2.5 whitespace-nowrap">
+                                    <span
+                                        className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-medium ${equipmentStatusStyles[equipment.status]}`}
+                                    >
+                                        {equipmentStatusLabels[equipment.status]}
+                                    </span>
+                                </td>
+                                <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
+                                    <div className="inline-flex items-center justify-end gap-2">
+                                        <Link
+                                            href={`/equipamentos/${equipment.id}`}
+                                            className="font-semibold text-foreground hover:underline"
+                                        >
+                                            Detalhes
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={() => onEditEquipment(equipment)}
+                                            className="rounded-md px-2 py-1 text-xs text-muted hover:bg-surface-subtle hover:text-foreground transition-colors cursor-pointer"
+                                        >
+                                            Editar
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => openDeleteModal(equipment.id)}
+                                            disabled={deletingEquipmentId === equipment.id}
+                                            className="rounded-md px-2 py-1 text-xs text-danger-text hover:bg-danger/10 transition-colors disabled:opacity-50 cursor-pointer"
+                                        >
+                                            {deletingEquipmentId === equipment.id ? "Excluindo..." : "Excluir"}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            <div className="grid gap-2.5 md:grid-cols-2 lg:hidden">
                 {equipments.map((equipment) => (
                     <article
                         key={equipment.id}

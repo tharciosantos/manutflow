@@ -2,7 +2,7 @@
 
 ## Visão Geral
 
-- Sistema CMMS de gestão de manutenção em Next.js 16.4 (App Router, `src/proxy.ts` no lugar de `middleware.ts`), TypeScript `strict`, React 19, Tailwind CSS v4, `next-themes`, Supabase SSR (PostgreSQL + RLS + Storage privado `equipment-photos`), Recharts e Vitest + Testing Library.
+- Sistema CMMS de gestão de manutenção em Next.js 16.5 (App Router, `src/proxy.ts` no lugar de `middleware.ts`), TypeScript `strict`, React 19, Tailwind CSS v4, `next-themes`, Supabase SSR (PostgreSQL + RLS + Storage privado `equipment-photos`), Recharts e Vitest + Testing Library.
 - Node: `>=22.23.4`.
 
 ## Comandos de Validação

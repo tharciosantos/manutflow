@@ -24,20 +24,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-50 px-4 font-sans text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <main className="min-h-screen flex items-center justify-center bg-background px-4 font-sans text-foreground">
       <div className="w-full max-w-md text-center">
-        <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-xl bg-red-100 text-red-600 dark:bg-red-950/60 dark:text-red-400">
-          <AlertTriangle className="h-7 w-7" aria-hidden="true" />
+        <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-lg border border-danger/35 bg-danger/12 text-danger-text">
+          <AlertTriangle className="h-6 w-6" aria-hidden="true" />
         </div>
 
         <h1 className="text-2xl font-semibold">Algo deu errado</h1>
-        <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
+        <p className="mt-3 text-sm text-muted">
           Não foi possível carregar esta página. Tente novamente — se o problema continuar,
           recarregue a aplicação.
         </p>
 
         {error.digest ? (
-          <p className="mt-4 text-xs font-mono text-slate-500 dark:text-slate-500">
+          <p className="mt-4 text-xs font-mono text-muted">
             Código do erro: {error.digest}
           </p>
         ) : null}
@@ -46,14 +46,14 @@ export default function Error({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-teal-500 px-4 py-2 text-sm font-medium text-slate-950 transition-colors hover:bg-teal-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Tentar novamente
           </button>
           <Link
             href="/"
-            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-500 dark:border-slate-800 dark:text-slate-300 dark:hover:bg-slate-900"
+            className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-surface-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             Ir para o início

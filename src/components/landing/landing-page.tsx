@@ -16,21 +16,21 @@ import { FeatureCard } from "./feature-card";
  */
 export function LandingPage() {
     return (
-        <div className="min-h-screen flex flex-col justify-between bg-slate-50 text-slate-900 font-sans selection:bg-teal-500/20 selection:text-teal-800 dark:bg-slate-950 dark:text-slate-100 dark:selection:text-teal-300 transition-colors">
+        <div className="min-h-screen flex flex-col justify-between bg-background text-foreground font-sans transition-colors">
             <LandingHeader />
 
-            <main className="flex-1 flex flex-col justify-center px-4 py-8 sm:px-6 md:py-12 max-w-5xl mx-auto w-full space-y-10">
+            <main className="flex-1 flex flex-col justify-center px-4 py-8 sm:px-6 md:py-12 max-w-6xl mx-auto w-full space-y-10">
                 <section className="grid items-center gap-8 lg:grid-cols-[1.1fr_0.9fr]">
                     <div className="space-y-4">
-                        <span className="inline-block font-mono text-xs font-semibold text-teal-600 dark:text-teal-400">
+                        <span className="inline-block rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-muted">
                             Gestão de Manutenção Industrial
                         </span>
 
-                        <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight text-slate-900 dark:text-white">
+                        <h1 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-tight tracking-tight text-foreground">
                             Controle total de ativos, ordens e prazos em tempo real.
                         </h1>
 
-                        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+                        <p className="text-sm sm:text-base text-muted leading-relaxed max-w-xl">
                             Monitore a disponibilidade dos equipamentos da fábrica, faça a triagem
                             de ordens preventivas e corretivas e acompanhe o histórico de auditoria.
                         </p>
@@ -38,7 +38,7 @@ export function LandingPage() {
                         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                             <Link
                                 href="/register"
-                                className="inline-flex items-center justify-center gap-2 rounded-lg bg-teal-500 px-4 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-teal-400 active:scale-95 text-center shadow-xs"
+                                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition hover:opacity-90 active:scale-95 text-center"
                             >
                                 <span>Criar Conta</span>
                                 <ArrowRight className="h-4 w-4 stroke-[2.5]" />
@@ -46,7 +46,7 @@ export function LandingPage() {
 
                             <Link
                                 href="/login"
-                                className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:text-slate-950 hover:bg-slate-50 active:scale-95 text-center shadow-xs dark:border-slate-700 dark:bg-slate-900/60 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:text-white dark:hover:bg-slate-900"
+                                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-surface px-4 py-2.5 text-sm font-medium text-foreground transition hover:border-border-strong hover:bg-surface-subtle active:scale-95 text-center"
                             >
                                 <span>Acessar Demonstração (1-Clique)</span>
                             </Link>
@@ -58,8 +58,8 @@ export function LandingPage() {
                     </div>
                 </section>
 
-                <section className="space-y-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <section className="space-y-3 pt-4 border-t border-border">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
                         Capacidades da Plataforma
                     </h2>
 
@@ -85,10 +85,10 @@ export function LandingPage() {
                 </section>
             </main>
 
-            <footer className="border-t border-slate-200 bg-white py-4 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950">
-                <div className="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-                    <span>ManutFlow © {new Date().getFullYear()} — Plataforma de Manutenção Industrial</span>
-                    <span className="text-slate-600 dark:text-slate-400">Desenvolvido por Tharcio Santos</span>
+            <footer className="border-t border-border bg-surface py-4 text-xs text-muted">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+                    <span>ManutFlow © <span className="font-mono tabular-nums">{new Date().getFullYear()}</span> — Plataforma de Manutenção Industrial</span>
+                    <span className="text-muted">Desenvolvido por Tharcio Santos</span>
                 </div>
             </footer>
         </div>

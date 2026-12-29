@@ -7,18 +7,18 @@ interface FeatureCardProps {
 
 export function FeatureCard({ title, description, tag }: FeatureCardProps) {
     return (
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700">
+        <div className="rounded-lg border border-border bg-surface p-4 transition-colors hover:border-border-strong">
             {tag && (
-                <span className="inline-block font-mono text-[11px] uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-2 font-semibold">
+                <span className="inline-block text-[11px] uppercase tracking-wider text-muted mb-1.5 font-semibold">
                     {tag}
                 </span>
             )}
 
-            <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100">
+            <h3 className="text-sm font-semibold text-foreground">
                 {title}
             </h3>
 
-            <p className="mt-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <p className="mt-1.5 text-xs text-muted leading-relaxed">
                 {description}
             </p>
         </div>

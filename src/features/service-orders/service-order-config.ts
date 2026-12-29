@@ -27,24 +27,24 @@ export const serviceOrderPriorityLabels: Record<ServiceOrderPriority, string> = 
 };
 
 export const serviceOrderStatusStyles: Record<ServiceOrderStatus, string> = {
-    open: 'border-teal-500/30 bg-teal-500/10 text-teal-700 dark:text-teal-300',
-    in_progress: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-    closed: 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300',
+    open: 'border-border-strong bg-surface-subtle text-foreground',
+    in_progress: 'border-warning/35 bg-warning/12 text-warning-text',
+    closed: 'border-success/35 bg-success/12 text-success-text',
 };
 
 export const serviceOrderPriorityStyles: Record<ServiceOrderPriority, string> = {
-    low: 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300',
-    medium: 'border-yellow-500/30 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300',
-    high: 'border-orange-500/30 bg-orange-500/10 text-orange-700 dark:text-orange-300',
-    critical: 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300',
+    low: 'border-border bg-surface-subtle text-muted',
+    medium: 'border-warning bg-transparent text-warning-text',
+    high: 'border-warning bg-warning text-warning-foreground font-semibold',
+    critical: 'border-danger bg-danger text-danger-foreground font-semibold',
 };
 
 export const serviceOrderDeadlineStyles: Record<ServiceOrderDeadlineState, string> = {
-    none: 'border-slate-300 bg-slate-100 text-slate-600 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-400',
-    overdue: 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300',
-    today: 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300',
-    upcoming: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
-    closed: 'border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-500/30 dark:bg-slate-500/10 dark:text-slate-300',
+    none: 'border-border bg-transparent text-muted',
+    overdue: 'border-danger/35 bg-danger/12 text-danger-text',
+    today: 'border-warning/35 bg-warning/12 text-warning-text',
+    upcoming: 'border-border bg-surface-subtle text-foreground',
+    closed: 'border-border bg-surface-subtle text-muted',
 };
 
 export const serviceOrderStatusFilterOptions: Array<{

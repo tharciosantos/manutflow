@@ -5,6 +5,13 @@ import { Upload, X } from "lucide-react";
 import { toast } from "sonner";
 import type { Equipment } from "@/types/equipment";
 import { EquipmentPhoto } from "@/components/ui/equipment-photo";
+import { Select } from "@/components/ui/select";
+
+const equipmentStatusOptions = [
+  { value: "active", label: "Ativo" },
+  { value: "inactive", label: "Inativo" },
+  { value: "maintenance", label: "Em manutenção" },
+];
 
 type EquipmentFormProps = {
   onEquipmentCreated: () => void;
@@ -327,18 +334,16 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
             Status
           </label>
 
-          <select
+          <Select
             id="status"
-            name="status"
             value={status}
             disabled={isBusy}
-            onChange={(event) => setStatus(event.target.value as Equipment['status'])}
-            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-foreground cursor-pointer disabled:opacity-60"
-          >
-            <option value="active" className="bg-surface text-foreground">Ativo</option>
-            <option value="inactive" className="bg-surface text-foreground">Inativo</option>
-            <option value="maintenance" className="bg-surface text-foreground">Em manutenção</option>
-          </select>
+            onValueChange={(value) => setStatus(value as Equipment['status'])}
+            options={equipmentStatusOptions}
+            ariaLabel="Status"
+            portal={!inModal}
+            triggerClassName="w-full rounded-lg px-3 py-2 text-sm"
+          />
         </div>
         </div>
 

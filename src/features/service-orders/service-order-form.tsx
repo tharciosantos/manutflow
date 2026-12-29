@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { EquipmentPicker } from './equipment-picker';
+import { Select } from '@/components/ui/select';
 
 type ServiceOrderFormProps = {
     onCreated: () => Promise<void>;
@@ -157,18 +158,16 @@ export function ServiceOrderForm({ onCreated, onCancel, inModal }: ServiceOrderF
                             Prioridade
                         </label>
 
-                        <select
+                        <Select
                             id="priority"
                             value={priority}
-                            onChange={(event) => setPriority(event.target.value)}
-                            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-foreground cursor-pointer"
-                        >
-                            {priorities.map((item) => (
-                                <option key={item.value} value={item.value} className="bg-surface text-foreground">
-                                    {item.label}
-                                </option>
-                            ))}
-                        </select>
+                            onValueChange={setPriority}
+                            options={priorities}
+                            ariaLabel="Prioridade"
+                            disabled={isSubmitting}
+                            portal={!inModal}
+                            triggerClassName="w-full rounded-lg px-3 py-2 text-sm"
+                        />
                     </div>
 
                     <div>

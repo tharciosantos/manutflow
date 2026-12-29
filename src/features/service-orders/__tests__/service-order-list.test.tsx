@@ -84,10 +84,11 @@ describe("ServiceOrderList", () => {
     expect(within(table).getByText("INJ-004")).toBeInTheDocument();
     expect(within(table).getByText("Crítica")).toBeInTheDocument();
 
-    const statusSelect = within(table).getByLabelText(
-      "Alterar status da ordem Troca de vedação hidráulica",
-    );
-    fireEvent.change(statusSelect, { target: { value: "in_progress" } });
+    const statusSelect = within(table).getByRole("combobox", {
+      name: "Alterar status da ordem Troca de vedação hidráulica",
+    });
+    fireEvent.click(statusSelect);
+    fireEvent.click(screen.getByRole("option", { name: "Em andamento" }));
 
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledWith(

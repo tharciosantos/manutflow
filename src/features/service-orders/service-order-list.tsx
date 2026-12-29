@@ -18,6 +18,13 @@ import { ServiceOrderDeadlineBadge } from './service-order-deadline-badge';
 import { formatDateOnlyPtBr } from './service-order-deadline';
 import { RefreshCw, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
+import { Select } from '@/components/ui/select';
+
+const serviceOrderStatusOptions = [
+    { value: 'open', label: serviceOrderStatusLabels.open },
+    { value: 'in_progress', label: serviceOrderStatusLabels.in_progress },
+    { value: 'closed', label: serviceOrderStatusLabels.closed },
+];
 
 type ServiceOrderListProps = {
     orders: ServiceOrder[];
@@ -250,28 +257,19 @@ export function ServiceOrderList({
                                     </p>
                                 </td>
                                 <td className="px-3.5 py-2.5 whitespace-nowrap">
-                                    <select
+                                    <Select
                                         value={order.status}
                                         disabled={updatingStatusOrderId === order.id}
-                                        onChange={(event) =>
+                                        onValueChange={(value) =>
                                             handleStatusChange(
                                                 order.id,
-                                                event.target.value as ServiceOrderStatus,
+                                                value as ServiceOrderStatus,
                                             )
                                         }
-                                        aria-label={`Alterar status da ordem ${order.title}`}
-                                        className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold outline-none transition disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${serviceOrderStatusStyles[order.status]}`}
-                                    >
-                                        <option value="open" className="bg-surface text-foreground">
-                                            {serviceOrderStatusLabels.open}
-                                        </option>
-                                        <option value="in_progress" className="bg-surface text-foreground">
-                                            {serviceOrderStatusLabels.in_progress}
-                                        </option>
-                                        <option value="closed" className="bg-surface text-foreground">
-                                            {serviceOrderStatusLabels.closed}
-                                        </option>
-                                    </select>
+                                        options={serviceOrderStatusOptions}
+                                        ariaLabel={`Alterar status da ordem ${order.title}`}
+                                        triggerClassName={`px-2 py-0.5 text-[11px] font-semibold ${serviceOrderStatusStyles[order.status]}`}
+                                    />
                                 </td>
                                 <td className="px-3.5 py-2.5 whitespace-nowrap">
                                     <span
@@ -333,28 +331,19 @@ export function ServiceOrderList({
                             </Link>
 
                             <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-auto shrink-0">
-                                <select
+                                <Select
                                     value={order.status}
                                     disabled={updatingStatusOrderId === order.id}
-                                    onChange={(event) =>
+                                    onValueChange={(value) =>
                                         handleStatusChange(
                                             order.id,
-                                            event.target.value as ServiceOrderStatus,
+                                            value as ServiceOrderStatus,
                                         )
                                     }
-                                    aria-label={`Alterar status da ordem ${order.title}`}
-                                    className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold outline-none transition disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${serviceOrderStatusStyles[order.status]}`}
-                                >
-                                    <option value="open" className="bg-surface text-foreground">
-                                        {serviceOrderStatusLabels.open}
-                                    </option>
-                                    <option value="in_progress" className="bg-surface text-foreground">
-                                        {serviceOrderStatusLabels.in_progress}
-                                    </option>
-                                    <option value="closed" className="bg-surface text-foreground">
-                                        {serviceOrderStatusLabels.closed}
-                                    </option>
-                                </select>
+                                    options={serviceOrderStatusOptions}
+                                    ariaLabel={`Alterar status da ordem ${order.title}`}
+                                    triggerClassName={`px-2 py-0.5 text-[11px] font-semibold ${serviceOrderStatusStyles[order.status]}`}
+                                />
 
                                 <span
                                     className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${serviceOrderPriorityStyles[order.priority]}`}

@@ -5,7 +5,7 @@
 [![CI](https://github.com/tharciosantos/manutflow/actions/workflows/ci.yml/badge.svg)](https://github.com/tharciosantos/manutflow/actions/workflows/ci.yml)
 [![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
 [![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-blue)](https://www.typescriptlang.org)
-[![296 testes](https://img.shields.io/badge/testes-296-green)](#qualidade--testes)
+[![306 testes](https://img.shields.io/badge/testes-306-green)](#qualidade--testes)
 
 Equipes de manutenção industrial controlam ativos, abrem e acompanham ordens de serviço, e precisam saber o que está atrasado — normalmente em planilhas. O ManutFlow substitui isso por um CMMS com SLA calculado em fuso, histórico de auditoria imutável e isolamento de dados entre contas.
 
@@ -38,11 +38,13 @@ A landing é navegável sem login, com um simulador das três etapas de uma orde
 - **Ação primeiro (SLAs e urgências)** — prazos críticos (*atrasadas*, *vencem hoje* e *próximos 7 dias*, com atalho de 1 clique para o filtro correspondente em `/ordens`), ordens com prazo mais urgente e distribuição por prioridade no topo do painel.
 - **KPIs, histórico e gráfico semestral** — totais de equipamentos, ordens abertas e concluídas, últimas atividades e volume mensal em Recharts (carregado sob demanda para não pesar na landing).
 - **Tema operacional claro e escuro** — interface neutra e densa com tokens CSS centralizados (`next-themes`, modo escuro por padrão com alternador no cabeçalho) e cores semânticas reservadas a status, prioridade e alertas.
+- **Busca rápida global (`Ctrl+K`)** — paleta de comandos (`cmdk`) no cabeçalho com navegação rápida, alternância de tema e busca ao vivo por equipamentos (patrimônio/nome) e ordens de serviço.
+- **Feedback instantâneo por toast** — confirmações e alertas temáticos (`sonner`) em trocas inline de status, prazos, cadastros, edições e exclusões.
 - **Recarga ao voltar para a aba** (`visibilitychange`).
 
 ### Equipamentos
 
-- **CRUD por modal**, com busca textual (nome, patrimônio, localização), filtro de status e paginação server-side.
+- **Tabela densa no desktop e cards no mobile** — visão tabular alinhada em `lg:` com busca textual (nome, patrimônio, localização), filtro de status (`@radix-ui/react-select`), CRUD por modal e paginação server-side.
 - **Fotos privadas** — JPEG/PNG/WebP até 5 MB no Supabase Storage, exibidas pelo proxy autenticado.
 - **Ficha do ativo** em `/equipamentos/[id]`, com as ordens vinculadas; exclusão bloqueada enquanto houver ordem (`ON DELETE RESTRICT`).
 
@@ -50,7 +52,7 @@ A landing é navegável sem login, com um simulador das três etapas de uma orde
 
 - **Abertura vinculada** a um ativo do próprio usuário, com prioridade e prazo opcional.
 - **SLA no fuso** `America/Sao_Paulo`: atrasada, vence hoje, próximos 7 dias ou sem prazo.
-- **Atualização inline de status** e ajuste de prazo pela página `/ordens/[id]`, sempre com registro na linha do tempo.
+- **Tabela densa no desktop e cards no mobile** — visão tabular em `lg:` com atualização inline de status (`@radix-ui/react-select`), filtros combinados e ajuste de prazo pela página `/ordens/[id]`, sempre com registro na linha do tempo.
 - **Histórico append-only** — o evento de criação é gravado por trigger, na mesma transação do INSERT.
 
 ### Perfil
@@ -86,13 +88,13 @@ A landing é navegável sem login, com um simulador das três etapas de uma orde
 |---|---|
 | Framework | Next.js 16 (App Router, Server Components) |
 | Linguagem | TypeScript 5 em modo `strict` |
-| Estilização | Tailwind CSS 4 + tokens CSS (`next-themes` claro/escuro) e `lucide-react` |
+| Estilização e UI | Tailwind CSS 4, tokens CSS (`next-themes`), `lucide-react`, `@radix-ui/react-select`, `sonner` e `cmdk` |
 | Banco | PostgreSQL (Supabase), com RLS e migrations versionadas |
 | Auth | Supabase Auth (SSR, sessão em cookies) |
 | Storage | Supabase Storage, bucket privado |
 | Gráficos | Recharts (carregado sob demanda) |
 | Testes | Vitest + Testing Library |
-| Qualidade | ESLint 9 (flat config), CI em GitHub Actions |
+| Qualidade | ESLint 10 (flat config), CI em GitHub Actions |
 
 ---
 
@@ -174,7 +176,7 @@ Detalhes e verificação em [`supabase/README.md`](supabase/README.md).
 
 ## Qualidade & Testes
 
-**296 testes** em **30 arquivos**, cobrindo rotas de API, autenticação, cálculo de SLA, rate limiting, storage e componentes de interface.
+**306 testes** em **35 arquivos**, cobrindo rotas de API, autenticação, cálculo de SLA, rate limiting, storage e componentes de interface.
 
 O CI roda em cada push e pull request para a `main`, em Node 22: lint → testes → build. É o mesmo comando que você roda local:
 
@@ -256,7 +258,7 @@ manutflow/
 │   ├── components/
 │   │   ├── landing/               # LandingHeader, DemoMaintenanceFlow, FeatureCard
 │   │   ├── layout/                # AppShell, AppHeader
-│   │   └── ui/                    # Modal, StatusCard, Pagination, Toolbar, Breadcrumbs
+│   │   └── ui/                    # Modal, Select, CommandPalette, AppToaster, StatusCard, Pagination, Toolbar, Breadcrumbs
 │   ├── features/
 │   │   ├── dashboard/             # Overview, métricas de SLA, gráfico e atividades
 │   │   ├── equipments/            # Formulários, listagens e config de status

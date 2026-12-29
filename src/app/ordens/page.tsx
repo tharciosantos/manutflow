@@ -10,18 +10,18 @@ export default function OrdensPage() {
 
   return (
     <AppShell>
-      <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
-        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">Ordens de Serviço</h1>
-            <p className="mt-0.5 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+      <section className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6">
+        <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-border pb-4">
+          <div className="min-w-0">
+            <h1 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">Ordens de Serviço</h1>
+            <p className="mt-0.5 text-xs text-muted">
               Controle de status, prazos de execução e auditoria de manutenções.
             </p>
           </div>
           <button
             type="button"
             onClick={() => setIsFormModalOpen(true)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-teal-500 px-3.5 py-2 text-xs font-bold text-slate-950 transition hover:bg-teal-400 active:scale-95 shadow-xs cursor-pointer"
+            className="inline-flex shrink-0 self-start sm:self-auto items-center gap-1.5 rounded-md bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90 active:scale-95 cursor-pointer"
           >
             <Plus className="h-3.5 w-3.5 stroke-[2.5]" />
             Nova Ordem
@@ -29,8 +29,8 @@ export default function OrdensPage() {
         </div>
         <Suspense
           fallback={(
-            <div className="rounded-xl border border-slate-200 bg-white p-6 animate-pulse shadow-xs dark:border-slate-800 dark:bg-slate-900/40">
-              <p className="text-xs text-slate-500 font-mono dark:text-slate-400">Carregando ordens de serviço...</p>
+            <div className="rounded-lg border border-border bg-surface p-6 animate-pulse">
+              <p className="text-xs text-muted">Carregando ordens de serviço...</p>
             </div>
           )}
         >

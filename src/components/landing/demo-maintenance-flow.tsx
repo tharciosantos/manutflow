@@ -8,13 +8,13 @@ const flowSteps = [
         id: "open",
         orderNumber: "OS #204",
         statusLabel: "Aberta",
-        statusBadgeClass: "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+        statusBadgeClass: "border-border-strong bg-surface-subtle text-foreground",
         equipmentName: "Compressor Parafuso 50HP",
         patrimonyCode: "COMP-001",
         location: "Linha de Montagem B",
         priorityLabel: "Crítica",
         deadlineText: "Vence hoje",
-        title: "Vibração excessiva e ruído anormal no mancai",
+        title: "Vibração excessiva e ruído anormal no mancal",
         description: "Operador relatou aquecimento anormal e oscilação de pressão no circuito principal.",
         actorLabel: "Origem",
         actorName: "Supervisão de Produção",
@@ -23,14 +23,14 @@ const flowSteps = [
         id: "in_progress",
         orderNumber: "OS #204",
         statusLabel: "Em Andamento",
-        statusBadgeClass: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+        statusBadgeClass: "border-warning/35 bg-warning/12 text-warning-text",
         equipmentName: "Compressor Parafuso 50HP",
         patrimonyCode: "COMP-001",
         location: "Linha de Montagem B",
         priorityLabel: "Crítica",
         deadlineText: "Em execução",
         title: "Substituição de rolamento e alinhamento a laser",
-        description: "Mancai desmontado. Instalado novo conjunto de rolamentos SKF e troca de lubrificante sintético.",
+        description: "Mancal desmontado. Instalado novo conjunto de rolamentos SKF e troca de lubrificante sintético.",
         actorLabel: "Responsável",
         actorName: "Carlos Silva (Mecânica)",
     },
@@ -38,7 +38,7 @@ const flowSteps = [
         id: "closed",
         orderNumber: "OS #204",
         statusLabel: "Concluída",
-        statusBadgeClass: "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+        statusBadgeClass: "border-success/35 bg-success/12 text-success-text",
         equipmentName: "Compressor Parafuso 50HP",
         patrimonyCode: "COMP-001",
         location: "Linha de Montagem B",
@@ -74,59 +74,50 @@ export function DemoMaintenanceFlow() {
             aria-label="Demonstração interativa do fluxo de manutenção"
             className="relative mx-auto w-full max-w-lg"
         >
-            {/* Card Interativo Minimalista */}
-            <div 
-                onClick={() => setCurrentStep((prev) => (prev + 1) % flowSteps.length)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                        e.preventDefault();
-                        setCurrentStep((prev) => (prev + 1) % flowSteps.length);
-                    }
-                }}
-                className="relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xl transition-all hover:border-slate-300 space-y-4 dark:border-slate-800 dark:bg-slate-900/90 dark:hover:border-slate-700"
+            {/* Card Interativo */}
+            <div
+                className="relative overflow-hidden rounded-xl border border-border bg-surface p-4 sm:p-5 transition-colors hover:border-border-strong space-y-4"
             >
                 {/* Cabeçalho da Ordem */}
-                <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3 dark:border-slate-800">
-                    <div>
-                        <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-teal-600 dark:text-teal-400">
+                <div className="flex items-start justify-between gap-3 border-b border-border pb-3">
+                    <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                            <span className="font-mono text-xs font-semibold text-foreground">
                                 {active.orderNumber}
                             </span>
-                            <span className="text-slate-300 dark:text-slate-700">·</span>
-                            <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                            <span className="text-border-strong">·</span>
+                            <span className="font-mono text-xs text-muted">
                                 {active.patrimonyCode}
                             </span>
-                            <span className="text-slate-300 dark:text-slate-700">·</span>
-                            <span className="text-xs text-slate-500">
+                            <span className="text-border-strong">·</span>
+                            <span className="text-xs text-muted">
                                 {active.location}
                             </span>
                         </div>
 
-                        <h2 className="mt-1 text-base font-bold text-slate-900 dark:text-slate-100">
+                        <h2 className="mt-1 text-sm sm:text-base font-semibold text-foreground">
                             {active.equipmentName}
                         </h2>
                     </div>
 
-                    <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${active.statusBadgeClass}`}>
+                    <span className={`shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold ${active.statusBadgeClass}`}>
                         {active.statusLabel}
                     </span>
                 </div>
 
                 {/* Conteúdo Técnico */}
-                <div className="space-y-1.5 py-1">
-                    <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                <div className="space-y-1.5 py-0.5">
+                    <p className="text-xs sm:text-sm font-semibold text-foreground">
                         {active.title}
                     </p>
-                    <p className="text-xs text-slate-600 leading-relaxed dark:text-slate-400">
+                    <p className="text-xs text-muted leading-relaxed">
                         {active.description}
                     </p>
                 </div>
 
                 {/* Stepper das 3 Etapas */}
-                <div className="pt-2">
-                    <div className="grid grid-cols-3 gap-2">
+                <div className="pt-1">
+                    <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                         {flowSteps.map((step, idx) => {
                             const isCurrent = idx === currentStep;
                             const isPast = idx < currentStep;
@@ -135,19 +126,16 @@ export function DemoMaintenanceFlow() {
                                 <button
                                     key={step.id}
                                     type="button"
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        setCurrentStep(idx);
-                                    }}
-                                    className={`rounded-lg border py-1.5 text-center text-xs font-medium transition-all cursor-pointer ${
+                                    onClick={() => setCurrentStep(idx)}
+                                    className={`rounded-md border px-1.5 py-1.5 text-center text-[11px] sm:text-xs font-medium transition-colors cursor-pointer truncate ${
                                         isCurrent
-                                            ? "border-teal-500/50 bg-teal-500/10 text-teal-700 dark:text-teal-300 font-semibold"
+                                            ? "border-foreground bg-surface-subtle text-foreground font-semibold"
                                             : isPast
-                                            ? "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300"
-                                            : "border-slate-200 bg-slate-50 text-slate-400 hover:text-slate-600 dark:border-slate-800/60 dark:bg-slate-950/40 dark:text-slate-600 dark:hover:text-slate-400"
+                                            ? "border-border-strong bg-background text-foreground"
+                                            : "border-border bg-background text-muted hover:text-foreground"
                                     }`}
                                 >
-                                    {idx + 1}. {step.statusLabel}
+                                    <span className="font-mono tabular-nums">{idx + 1}.</span> {step.statusLabel}
                                 </button>
                             );
                         })}
@@ -155,25 +143,25 @@ export function DemoMaintenanceFlow() {
                 </div>
 
                 {/* Rodapé com Metadados */}
-                <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs dark:border-slate-800">
-                    <div className="text-slate-600 dark:text-slate-400 truncate">
-                        <span className="text-slate-400 dark:text-slate-500">{active.actorLabel}: </span>
-                        <strong className="text-slate-800 font-medium dark:text-slate-300">{active.actorName}</strong>
+                <div className="flex items-center justify-between gap-2 border-t border-border pt-3 text-xs">
+                    <div className="text-muted truncate">
+                        <span>{active.actorLabel}: </span>
+                        <strong className="text-foreground font-medium">{active.actorName}</strong>
                     </div>
 
-                    <div className="font-mono text-slate-500 text-[11px] shrink-0 dark:text-slate-400">
+                    <div className="text-muted text-[11px] shrink-0">
                         {active.deadlineText}
                     </div>
                 </div>
             </div>
 
             {/* Controle Sutil */}
-            <div className="mt-2.5 flex items-center justify-between px-1 text-[11px] text-slate-500">
-                <span>Clique no card para alternar</span>
+            <div className="mt-2.5 flex items-center justify-between px-1 text-[11px] text-muted">
+                <span>Selecione uma etapa para simular</span>
                 <button
                     type="button"
                     onClick={togglePlay}
-                    className="inline-flex items-center gap-1 hover:text-slate-700 dark:hover:text-slate-300 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 hover:text-foreground transition-colors cursor-pointer"
                 >
                     {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
                     <span>{isPaused ? "Retomar" : "Pausar"}</span>

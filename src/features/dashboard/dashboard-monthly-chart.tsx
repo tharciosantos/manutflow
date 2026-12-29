@@ -28,32 +28,39 @@ type DashboardMonthlyChartProps = {
 export default function DashboardMonthlyChart({ data }: DashboardMonthlyChartProps) {
     return (
         <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 5, right: 5, left: -25, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(148, 163, 184, 0.15)" />
+            <BarChart data={data} margin={{ top: 6, right: 6, left: -10, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
                 <XAxis
                     dataKey="month"
-                    tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }}
+                    tick={{ fill: 'var(--foreground-muted)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
                     axisLine={false}
                     tickLine={false}
                 />
                 <YAxis
                     allowDecimals={false}
-                    tick={{ fill: '#94a3b8', fontSize: 10, fontFamily: 'monospace' }}
+                    tick={{ fill: 'var(--foreground-muted)', fontSize: 10, fontFamily: 'var(--font-mono)' }}
                     axisLine={false}
                     tickLine={false}
-                    width={30}
+                    width={32}
                 />
                 <Tooltip
+                    cursor={{ fill: 'var(--surface-subtle)' }}
                     contentStyle={{
-                        backgroundColor: 'rgba(15, 23, 42, 0.95)',
-                        borderColor: '#334155',
+                        backgroundColor: 'var(--surface)',
+                        borderColor: 'var(--border)',
                         borderRadius: '0.5rem',
                         fontSize: '0.75rem',
-                        color: '#f8fafc',
+                        color: 'var(--foreground)',
                     }}
                     formatter={(value) => [`${value ?? 0} ordens`, 'Total']}
                 />
-                <Bar dataKey="count" fill="#14b8a6" radius={[4, 4, 0, 0]} maxBarSize={32} />
+                <Bar
+                    dataKey="count"
+                    fill="var(--foreground-muted)"
+                    activeBar={{ fill: 'var(--primary)' }}
+                    radius={[3, 3, 0, 0]}
+                    maxBarSize={28}
+                />
             </BarChart>
         </ResponsiveContainer>
     );

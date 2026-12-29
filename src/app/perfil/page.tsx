@@ -99,10 +99,10 @@ export default function PerfilPage() {
         return (
             <AppShell>
                 <section className="mx-auto max-w-xl px-4 py-6 sm:px-6 sm:py-8 space-y-4">
-                    <div className="h-6 w-32 rounded bg-slate-200 animate-pulse dark:bg-slate-800" />
-                    <div className="rounded-xl border border-slate-200 bg-white p-6 space-y-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/40">
+                    <div className="h-6 w-32 rounded bg-surface-subtle animate-pulse" />
+                    <div className="rounded-lg border border-border bg-surface p-5 space-y-4">
                         {[1, 2, 3].map((i) => (
-                            <div key={i} className="h-8 rounded bg-slate-100 animate-pulse dark:bg-slate-800/40" />
+                            <div key={i} className="h-8 rounded bg-surface-subtle animate-pulse" />
                         ))}
                     </div>
                 </section>
@@ -114,8 +114,8 @@ export default function PerfilPage() {
         return (
             <AppShell>
                 <section className="mx-auto max-w-xl px-4 py-6 sm:px-6 sm:py-8">
-                    <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-4">
-                        <p className="text-xs sm:text-sm text-red-600 dark:text-red-300">{errorMessage}</p>
+                    <div className="rounded-lg border border-danger/35 bg-danger/12 p-4">
+                        <p className="text-xs sm:text-sm text-danger-text">{errorMessage}</p>
                     </div>
                 </section>
             </AppShell>
@@ -124,23 +124,23 @@ export default function PerfilPage() {
 
     return (
         <AppShell>
-            <section className="mx-auto max-w-xl px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+            <section className="mx-auto max-w-xl px-4 py-5 sm:px-6 sm:py-6 space-y-5">
                 {/* Header de Perfil */}
-                <div className="flex items-center gap-3 border-b border-slate-200 pb-5 dark:border-slate-800">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-teal-500 text-lg font-bold text-slate-950 font-mono shadow-xs">
+                <div className="flex items-center gap-3 border-b border-border pb-4">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-primary text-base font-bold text-primary-foreground">
                         {userInitial}
                     </div>
-                    <div>
-                        <h1 className="text-xl font-bold text-slate-900 tracking-tight dark:text-slate-100">Meu Perfil</h1>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">Informações da sua conta e cargo.</p>
+                    <div className="min-w-0">
+                        <h1 className="text-lg sm:text-xl font-bold text-foreground tracking-tight">Meu Perfil</h1>
+                        <p className="text-xs text-muted">Informações da sua conta e cargo.</p>
                     </div>
                 </div>
 
-                <form onSubmit={handleSubmit} className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                    <div className="space-y-4">
+                <form onSubmit={handleSubmit} className="rounded-lg border border-border bg-surface p-4 sm:p-5 space-y-4">
+                    <div className="space-y-3.5">
                         {/* Nome */}
                         <div>
-                            <label htmlFor="fullName" className="block text-xs font-medium text-slate-700 mb-1 dark:text-slate-300">
+                            <label htmlFor="fullName" className="block text-xs font-medium text-muted mb-1">
                                 Nome completo
                             </label>
                             <input
@@ -149,13 +149,13 @@ export default function PerfilPage() {
                                 value={fullName}
                                 onChange={(e) => setFullName(e.target.value)}
                                 placeholder="Seu nome"
-                                className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground"
                             />
                         </div>
 
                         {/* Cargo */}
                         <div>
-                            <label htmlFor="role" className="block text-xs font-medium text-slate-700 mb-1 dark:text-slate-300">
+                            <label htmlFor="role" className="block text-xs font-medium text-muted mb-1">
                                 Cargo / Função
                             </label>
                             <input
@@ -164,13 +164,13 @@ export default function PerfilPage() {
                                 value={role}
                                 onChange={(e) => setRole(e.target.value)}
                                 placeholder="Ex: Gestor de Manutenção"
-                                className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground"
                             />
                         </div>
 
                         {/* Telefone */}
                         <div>
-                            <label htmlFor="phone" className="block text-xs font-medium text-slate-700 mb-1 dark:text-slate-300">
+                            <label htmlFor="phone" className="block text-xs font-medium text-muted mb-1">
                                 Telefone
                             </label>
                             <input
@@ -179,15 +179,15 @@ export default function PerfilPage() {
                                 value={phone}
                                 onChange={(e) => setPhone(e.target.value)}
                                 placeholder="Ex: (11) 99999-8888"
-                                className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm text-slate-900 outline-none transition focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                                className="w-full rounded-md border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground"
                             />
                         </div>
 
-                        <hr className="border-slate-200 my-2 dark:border-slate-800" />
+                        <hr className="border-border my-2" />
 
                         {/* Email (read-only) */}
                         <div>
-                            <label htmlFor="email" className="block text-xs font-medium text-slate-500 mb-1 dark:text-slate-400">
+                            <label htmlFor="email" className="block text-xs font-medium text-muted mb-1">
                                 E-mail (autenticação)
                             </label>
                             <input
@@ -195,13 +195,13 @@ export default function PerfilPage() {
                                 type="text"
                                 value={profile?.email ?? ''}
                                 readOnly
-                                className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs sm:text-sm text-slate-500 font-mono outline-none cursor-not-allowed dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400"
+                                className="w-full rounded-md border border-border bg-surface-subtle px-3 py-2 text-xs sm:text-sm text-muted outline-none cursor-not-allowed"
                             />
                         </div>
 
                         {/* Data de criação (read-only) */}
                         <div>
-                            <label htmlFor="createdAt" className="block text-xs font-medium text-slate-500 mb-1 dark:text-slate-400">
+                            <label htmlFor="createdAt" className="block text-xs font-medium text-muted mb-1">
                                 Membro desde
                             </label>
                             <input
@@ -209,20 +209,20 @@ export default function PerfilPage() {
                                 type="text"
                                 value={profile?.created_at ? formatDate(profile.created_at) : ''}
                                 readOnly
-                                className="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs sm:text-sm text-slate-500 outline-none cursor-not-allowed dark:border-slate-800 dark:bg-slate-950/50 dark:text-slate-400"
+                                className="w-full rounded-md border border-border bg-surface-subtle px-3 py-2 font-mono text-xs sm:text-sm text-muted outline-none cursor-not-allowed"
                             />
                         </div>
                     </div>
 
                     {/* Mensagens de feedback */}
                     {successMessage && (
-                        <div className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-700 dark:text-emerald-300">
+                        <div className="rounded-md border border-success/35 bg-success/12 p-3 text-xs text-success-text">
                             {successMessage}
                         </div>
                     )}
 
                     {errorMessage && profile && (
-                        <div className="rounded-lg border border-red-500/30 bg-red-500/10 p-3 text-xs text-red-600 dark:text-red-300">
+                        <div className="rounded-md border border-danger/35 bg-danger/12 p-3 text-xs text-danger-text">
                             {errorMessage}
                         </div>
                     )}
@@ -232,7 +232,7 @@ export default function PerfilPage() {
                         <button
                             type="submit"
                             disabled={isSaving}
-                            className="rounded-lg bg-teal-500 px-4 py-2 text-xs font-bold text-slate-950 transition hover:bg-teal-400 disabled:opacity-60 cursor-pointer shadow-xs"
+                            className="rounded-md bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
                         >
                             {isSaving ? 'Salvando...' : 'Salvar Alterações'}
                         </button>

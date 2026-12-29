@@ -168,7 +168,7 @@ export default function ServiceOrderDetailsPage({
 
     return (
         <AppShell>
-            <section className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8 space-y-6">
+            <section className="mx-auto max-w-6xl px-4 py-5 sm:px-6 sm:py-6 space-y-5">
                 <Breadcrumbs
                     items={[
                         { label: "Ordens", href: "/ordens" },
@@ -177,47 +177,50 @@ export default function ServiceOrderDetailsPage({
                 />
 
                 {isLoading && (
-                    <div className="rounded-xl border border-slate-200 bg-white p-8 animate-pulse text-center shadow-xs dark:border-slate-800 dark:bg-slate-900/40">
-                        <p className="text-xs text-slate-500 font-mono dark:text-slate-400">
+                    <div className="rounded-lg border border-border bg-surface p-8 animate-pulse text-center">
+                        <p className="text-xs text-muted">
                             Carregando detalhes da ordem de serviço...
                         </p>
                     </div>
                 )}
 
                 {!isLoading && errorMessage && (
-                    <div className="rounded-xl border border-red-500/30 bg-red-500/10 p-5">
-                        <h1 className="text-sm font-semibold text-red-600 dark:text-red-300">
+                    <div className="rounded-lg border border-danger/35 bg-danger/12 p-4">
+                        <h1 className="text-sm font-semibold text-danger-text">
                             Não foi possível carregar a ordem de serviço
                         </h1>
-                        <p className="mt-1 text-xs text-red-600/80 dark:text-red-300/80">{errorMessage}</p>
+                        <p className="mt-1 text-xs text-danger-text/80">{errorMessage}</p>
+                        <Link href="/ordens" className="mt-3 inline-block text-xs font-semibold text-danger-text underline">
+                            Voltar para ordens
+                        </Link>
                     </div>
                 )}
 
                 {!isLoading && serviceOrder && (
                     <>
-                        <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6 space-y-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
-                                <div className="space-y-1">
-                                    <h1 className="text-xl font-bold text-slate-900 tracking-tight sm:text-2xl dark:text-slate-100">
+                        <div className="rounded-lg border border-border bg-surface p-4 sm:p-5 space-y-4">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between border-b border-border pb-4">
+                                <div className="min-w-0 space-y-1">
+                                    <h1 className="text-lg font-bold text-foreground tracking-tight sm:text-xl">
                                         {serviceOrder.title}
                                     </h1>
 
                                     {serviceOrder.description && (
-                                        <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed dark:text-slate-400">
+                                        <p className="text-xs sm:text-sm text-muted max-w-2xl leading-relaxed">
                                             {serviceOrder.description}
                                         </p>
                                     )}
                                 </div>
 
-                                <div className="flex flex-wrap items-center gap-2 sm:justify-end">
+                                <div className="flex flex-wrap items-center gap-1.5 sm:justify-end shrink-0">
                                     <span
-                                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${serviceOrderStatusStyles[serviceOrder.status]}`}
+                                        className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${serviceOrderStatusStyles[serviceOrder.status]}`}
                                     >
                                         {serviceOrderStatusLabels[serviceOrder.status]}
                                     </span>
 
                                     <span
-                                        className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${serviceOrderPriorityStyles[serviceOrder.priority]}`}
+                                        className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${serviceOrderPriorityStyles[serviceOrder.priority]}`}
                                     >
                                         {serviceOrderPriorityLabels[serviceOrder.priority]}
                                     </span>
@@ -230,49 +233,53 @@ export default function ServiceOrderDetailsPage({
                             </div>
 
                             {/* 4 Métricas Técnicas */}
-                            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                                         Status
                                     </p>
-                                    <p className="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                                    <p className="mt-1 text-xs sm:text-sm font-semibold text-foreground">
                                         {serviceOrderStatusLabels[serviceOrder.status]}
                                     </p>
                                 </div>
 
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                                         Prioridade
                                     </p>
-                                    <p className="mt-1 text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
+                                    <p className="mt-1 text-xs sm:text-sm font-semibold text-foreground">
                                         {serviceOrderPriorityLabels[serviceOrder.priority]}
                                     </p>
                                 </div>
 
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                                         Criada em
                                     </p>
-                                    <p className="mt-1 font-mono text-xs sm:text-sm text-slate-800 dark:text-slate-200">
+                                    <p className="mt-1 font-mono tabular-nums text-xs sm:text-sm text-foreground">
                                         {new Date(serviceOrder.created_at).toLocaleDateString('pt-BR')}
                                     </p>
                                 </div>
 
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">
                                         Prazo Limite
                                     </p>
-                                    <p className="mt-1 font-mono text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200">
-                                        {serviceOrder.due_date
-                                            ? formatDateOnlyPtBr(serviceOrder.due_date)
-                                            : 'Não definido'}
+                                    <p className="mt-1 text-xs sm:text-sm font-semibold text-foreground">
+                                        {serviceOrder.due_date ? (
+                                            <span className="font-mono tabular-nums">
+                                                {formatDateOnlyPtBr(serviceOrder.due_date)}
+                                            </span>
+                                        ) : (
+                                            'Não definido'
+                                        )}
                                     </p>
                                 </div>
                             </div>
 
                             {/* Ajuste de Prazo */}
                             <form
-                                className="border-t border-slate-200 pt-4 dark:border-slate-800/80"
+                                className="border-t border-border pt-4"
                                 onSubmit={(event) => {
                                     event.preventDefault();
                                     void updateDeadline(dueDateDraft || null);
@@ -282,7 +289,7 @@ export default function ServiceOrderDetailsPage({
                                     <div className="w-full sm:max-w-xs space-y-1">
                                         <label
                                             htmlFor="service-order-due-date"
-                                            className="text-xs font-semibold text-slate-700 dark:text-slate-300"
+                                            className="block text-xs font-medium text-muted"
                                         >
                                             Ajustar prazo de execução
                                         </label>
@@ -292,17 +299,17 @@ export default function ServiceOrderDetailsPage({
                                             value={dueDateDraft}
                                             onChange={(event) => setDueDateDraft(event.target.value)}
                                             disabled={isUpdatingDeadline}
-                                            className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs text-slate-900 outline-none transition focus:border-teal-500 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:[color-scheme:dark]"
+                                            className="w-full rounded-md border border-border bg-background px-3 py-1.5 font-mono text-xs text-foreground outline-none transition focus:border-foreground disabled:opacity-60"
                                         />
                                     </div>
 
-                                    <div className="flex items-center gap-2">
+                                    <div className="flex flex-wrap items-center gap-2">
                                         {serviceOrder.due_date && (
                                             <button
                                                 type="button"
                                                 onClick={() => void updateDeadline(null)}
                                                 disabled={isUpdatingDeadline}
-                                                className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-100 disabled:opacity-60 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                                                className="rounded-md border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition hover:bg-surface-subtle disabled:opacity-60 cursor-pointer"
                                             >
                                                 Remover prazo
                                             </button>
@@ -311,7 +318,7 @@ export default function ServiceOrderDetailsPage({
                                         <button
                                             type="submit"
                                             disabled={isUpdatingDeadline}
-                                            className="rounded-lg bg-teal-500 px-3.5 py-1.5 text-xs font-bold text-slate-950 transition hover:bg-teal-400 disabled:opacity-60 cursor-pointer shadow-xs"
+                                            className="rounded-md bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
                                         >
                                             {isUpdatingDeadline ? 'Salvando...' : 'Salvar prazo'}
                                         </button>
@@ -319,13 +326,13 @@ export default function ServiceOrderDetailsPage({
                                 </div>
 
                                 {deadlineError && (
-                                    <p className="mt-2 text-xs text-red-600 dark:text-red-400">
+                                    <p className="mt-2 text-xs text-danger-text">
                                         {deadlineError}
                                     </p>
                                 )}
 
                                 {deadlineSuccess && (
-                                    <p className="mt-2 text-xs text-emerald-600 dark:text-emerald-400">
+                                    <p className="mt-2 text-xs text-success-text">
                                         {deadlineSuccess}
                                     </p>
                                 )}
@@ -333,56 +340,54 @@ export default function ServiceOrderDetailsPage({
                         </div>
 
                         {/* Seção do Equipamento Vinculado */}
-                        <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                            <div className="flex items-center justify-between border-b border-slate-200 pb-3 dark:border-slate-800">
-                                <div>
-                                    <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                        Equipamento Vinculado
-                                    </h2>
-                                </div>
+                        <section className="rounded-lg border border-border bg-surface p-4 sm:p-5 space-y-3">
+                            <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+                                <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                                    Equipamento Vinculado
+                                </h2>
 
                                 <Link
                                     href={`/equipamentos/${serviceOrder.equipment.id}`}
-                                    className="text-xs font-semibold text-teal-600 hover:underline dark:text-teal-400"
+                                    className="text-xs font-semibold text-foreground hover:underline shrink-0"
                                 >
                                     Ver Detalhes do Ativo
                                 </Link>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] uppercase tracking-wider text-slate-500">Nome</p>
-                                    <p className="font-semibold text-slate-900 mt-0.5 dark:text-slate-200">{serviceOrder.equipment.name}</p>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Nome</p>
+                                    <p className="font-semibold text-foreground mt-0.5">{serviceOrder.equipment.name}</p>
                                 </div>
 
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] uppercase tracking-wider text-slate-500">Patrimônio</p>
-                                    <p className="font-mono text-slate-900 mt-0.5 dark:text-slate-200">{serviceOrder.equipment.patrimony_code}</p>
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Patrimônio</p>
+                                    <p className="font-mono text-foreground mt-0.5">{serviceOrder.equipment.patrimony_code}</p>
                                 </div>
 
-                                <div className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 dark:border-slate-800/80 dark:bg-slate-950/40">
-                                    <p className="text-[10px] uppercase tracking-wider text-slate-500">Localização / Status</p>
-                                    <p className="text-slate-900 mt-0.5 flex items-center gap-1.5 dark:text-slate-200">
+                                <div className="rounded-md border border-border bg-background p-3">
+                                    <p className="text-[10px] font-semibold uppercase tracking-wider text-muted">Localização / Status</p>
+                                    <div className="text-foreground mt-1 flex flex-wrap items-center gap-1.5">
                                         <span>{serviceOrder.equipment.location}</span>
-                                        <span>·</span>
-                                        <span className={equipmentStatusStyles[serviceOrder.equipment.status]}>
+                                        <span className="text-border-strong">·</span>
+                                        <span className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${equipmentStatusStyles[serviceOrder.equipment.status]}`}>
                                             {equipmentStatusLabels[serviceOrder.equipment.status]}
                                         </span>
-                                    </p>
+                                    </div>
                                 </div>
                             </div>
                         </section>
 
                         {/* Seção do Histórico da Ordem */}
-                        <section className="rounded-xl border border-slate-200 bg-white p-5 space-y-3 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                            <div className="border-b border-slate-200 pb-3 dark:border-slate-800">
-                                <h2 className="text-sm font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
-                                    Histórico de Alterações ({serviceOrder.history.length})
+                        <section className="rounded-lg border border-border bg-surface p-4 sm:p-5 space-y-3">
+                            <div className="border-b border-border pb-3">
+                                <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                                    Histórico de Alterações (<span className="font-mono tabular-nums text-foreground">{serviceOrder.history.length}</span>)
                                 </h2>
                             </div>
 
                             {serviceOrder.history.length === 0 ? (
-                                <p className="text-xs text-slate-500 py-2">
+                                <p className="text-xs text-muted py-2">
                                     Nenhuma alteração registrada até o momento.
                                 </p>
                             ) : (
@@ -390,24 +395,24 @@ export default function ServiceOrderDetailsPage({
                                     {serviceOrder.history.map((item) => (
                                         <article
                                             key={item.id}
-                                            className="rounded-lg border border-slate-200 bg-slate-50/70 p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 dark:border-slate-800/70 dark:bg-slate-950/40"
+                                            className="rounded-md border border-border bg-background p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
                                         >
-                                            <div>
-                                                <p className="text-xs font-semibold text-slate-900 dark:text-slate-200">
+                                            <div className="min-w-0">
+                                                <p className="text-xs font-medium text-foreground">
                                                     {getHistoryDescription(item)}
                                                 </p>
-                                                <p className="text-[10px] font-mono text-slate-500 mt-0.5">
+                                                <p className="text-[10px] font-mono tabular-nums text-muted mt-0.5">
                                                     {new Date(item.created_at).toLocaleString('pt-BR')}
                                                 </p>
                                             </div>
 
                                             {item.previous_status && item.new_status && (
-                                                <div className="flex items-center gap-1.5 self-start sm:self-auto">
-                                                    <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${serviceOrderStatusStyles[item.previous_status]}`}>
+                                                <div className="flex flex-wrap items-center gap-1.5 self-start sm:self-auto shrink-0">
+                                                    <span className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${serviceOrderStatusStyles[item.previous_status]}`}>
                                                         {serviceOrderStatusLabels[item.previous_status]}
                                                     </span>
-                                                    <ArrowRight className="h-3 w-3 text-slate-400 dark:text-slate-600" />
-                                                    <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${serviceOrderStatusStyles[item.new_status]}`}>
+                                                    <ArrowRight className="h-3 w-3 text-muted" />
+                                                    <span className={`rounded-md border px-2 py-0.5 text-[10px] font-medium ${serviceOrderStatusStyles[item.new_status]}`}>
                                                         {serviceOrderStatusLabels[item.new_status]}
                                                     </span>
                                                 </div>

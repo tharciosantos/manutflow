@@ -18,36 +18,50 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "center",
-          padding: "80px",
-          background: "linear-gradient(135deg, #020617 0%, #0f172a 55%, #134e4a 100%)",
-          color: "#f8fafc",
+          padding: "72px",
+          background: "#0A0A0A",
+          color: "#FAFAFA",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-          <div
-            style={{
-              width: 88,
-              height: 88,
-              borderRadius: 20,
-              background: "#14b8a6",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 40,
-              fontWeight: 700,
-              color: "#020617",
-            }}
-          >
-            MF
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            width: "100%",
+            height: "100%",
+            padding: "56px",
+            borderRadius: 20,
+            background: "#141414",
+            border: "2px solid #27272A",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            <div
+              style={{
+                width: 84,
+                height: 84,
+                borderRadius: 16,
+                background: "#FAFAFA",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontSize: 38,
+                fontWeight: 800,
+                color: "#0A0A0A",
+              }}
+            >
+              MF
+            </div>
+            <div style={{ fontSize: 64, fontWeight: 700, color: "#FAFAFA" }}>ManutFlow</div>
           </div>
-          <div style={{ fontSize: 64, fontWeight: 700 }}>ManutFlow</div>
-        </div>
-        <div style={{ marginTop: 40, fontSize: 38, color: "#94a3b8", lineHeight: 1.3 }}>
-          Gestão de manutenção, ativos e ordens de serviço
-        </div>
-        <div style={{ marginTop: 28, fontSize: 28, color: "#5eead4" }}>
-          CMMS com SLAs dinâmicos e auditoria de eventos
+          <div style={{ marginTop: 36, fontSize: 36, color: "#E4E4E7", lineHeight: 1.3 }}>
+            Gestão de manutenção, ativos e ordens de serviço
+          </div>
+          <div style={{ marginTop: 24, fontSize: 26, color: "#A1A1AA" }}>
+            CMMS com SLAs dinâmicos e auditoria de eventos
+          </div>
         </div>
       </div>
     ),

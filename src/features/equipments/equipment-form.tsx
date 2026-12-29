@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useState, useRef } from "react";
+import { Upload, X } from "lucide-react";
 import type { Equipment } from "@/types/equipment";
 import { EquipmentPhoto } from "@/components/ui/equipment-photo";
 
@@ -211,24 +212,32 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
     <form
       id="equipment-form"
       onSubmit={handleSubmit}
-      className={`rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-950/70 ${inModal ? '' : 'mt-6 scroll-mt-24 sm:mt-8'}`}
+      className={
+        inModal
+          ? "mt-2"
+          : "mt-6 scroll-mt-24 rounded-xl border border-border bg-surface p-4 sm:mt-8 sm:p-5"
+      }
       aria-describedby="equipment-form-help equipment-form-feedback"
     >
       <div>
-        <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-700 dark:text-teal-300">
-          {isEditing ? "Editar equipamento" : "Novo equipamento"}
-        </span>
+        {!inModal && (
+          <>
+            <span className="inline-block rounded-md border border-border bg-surface-subtle px-2.5 py-0.5 text-[11px] font-medium text-muted">
+              {isEditing ? "Editar equipamento" : "Novo equipamento"}
+            </span>
 
-        <h2 className="mt-3 text-xl font-semibold text-slate-900 dark:text-white">
-          {isEditing ? "Editar equipamento" : "Cadastrar equipamento"}
-        </h2>
+            <h2 className="mt-2.5 text-lg font-semibold text-foreground">
+              {isEditing ? "Editar equipamento" : "Cadastrar equipamento"}
+            </h2>
+          </>
+        )}
 
-        <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+        <p className={`${inModal ? "" : "mt-1"} text-xs sm:text-sm text-muted`}>
           {isEditing
             ? `Editando: ${editingEquipment?.name}`
             : "Preencha os dados abaixo para adicionar um novo equipamento."}
         </p>
-        <p id="equipment-form-help" className="mt-1 text-xs text-slate-500">
+        <p id="equipment-form-help" className="mt-1 text-xs text-muted">
           Campos marcados com * são obrigatórios. A foto deve ser JPEG, PNG ou WebP de até 5 MB.
         </p>
       </div>
@@ -237,11 +246,11 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
           estreita. Patrimônio e Localização dividem a segunda linha; Status
           fica ao lado do bloco de foto. Dois níveis de grid: `grid-cols-1`
           no pai colapsaria o `sm:grid-cols-2` do filho. */}
-      <div className="mt-5 grid gap-4 sm:mt-6">
+      <div className="mt-4 grid gap-3.5 sm:mt-5">
         <div>
           <label
             htmlFor="name"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-medium text-muted"
           >
             Nome do equipamento *
           </label>
@@ -257,15 +266,15 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
             placeholder="Ex: Motor Elétrico"
             required
             disabled={isBusy}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground disabled:opacity-60"
           />
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3.5 sm:grid-cols-2">
         <div>
           <label
             htmlFor="patrimonyCode"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-medium text-muted"
           >
             Código de patrimônio *
           </label>
@@ -281,14 +290,14 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
             placeholder="Ex: MOTOR-001"
             required
             disabled={isBusy}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+            className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none transition placeholder:font-sans placeholder:text-muted focus:border-foreground disabled:opacity-60"
           />
         </div>
 
         <div>
           <label
             htmlFor="location"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-medium text-muted"
           >
             Localização *
           </label>
@@ -304,14 +313,14 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
             placeholder="Ex: Setor C"
             required
             disabled={isBusy}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-500"
+            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground disabled:opacity-60"
           />
         </div>
 
         <div className="sm:row-span-2">
           <label
             htmlFor="status"
-            className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300"
+            className="mb-1.5 block text-xs font-medium text-muted"
           >
             Status
           </label>
@@ -322,19 +331,19 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
             value={status}
             disabled={isBusy}
             onChange={(event) => setStatus(event.target.value as Equipment['status'])}
-            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 outline-none transition focus:border-teal-500 cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-foreground cursor-pointer disabled:opacity-60"
           >
-            <option value="active">Ativo</option>
-            <option value="inactive">Inativo</option>
-            <option value="maintenance">Em manutenção</option>
+            <option value="active" className="bg-surface text-foreground">Ativo</option>
+            <option value="inactive" className="bg-surface text-foreground">Inativo</option>
+            <option value="maintenance" className="bg-surface text-foreground">Em manutenção</option>
           </select>
         </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-3.5 sm:grid-cols-2">
         {/* Upload de foto */}
         <div className="sm:col-span-2">
-          <label className="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-muted">
             Foto do equipamento
           </label>
 
@@ -343,24 +352,22 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
               <EquipmentPhoto
                 src={previewUrl}
                 alt={`Prévia da foto de ${name || "equipamento"}`}
-                className="h-40 w-full rounded-xl border border-slate-300 object-cover dark:border-slate-700"
+                className="h-40 w-full rounded-lg border border-border object-cover"
               />
               <button
                 type="button"
                 onClick={handleRemovePhoto}
                 disabled={isBusy}
                 aria-label="Remover foto do equipamento"
-                className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-600 text-xs text-white transition hover:bg-red-500 disabled:opacity-60 cursor-pointer"
+                className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-danger text-xs font-bold text-danger-foreground transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
               >
-                ✕
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </div>
           ) : (
-            <label className="flex cursor-pointer items-center gap-3 rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-6 transition hover:border-teal-500/50 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-950 dark:hover:bg-slate-900/50">
-              <svg className="h-6 w-6 shrink-0 text-slate-400 dark:text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
-              </svg>
-              <span className="text-sm text-slate-600 dark:text-slate-400">
+            <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-dashed border-border bg-background px-4 py-5 transition hover:border-border-strong hover:bg-surface-subtle">
+              <Upload className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+              <span className="text-xs sm:text-sm text-muted">
                 Clique para selecionar uma foto
               </span>
               <input
@@ -381,25 +388,25 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
 
       <div id="equipment-form-feedback" aria-live="polite" aria-atomic="true">
       {successMessage && (
-        <p className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
+        <p className="mt-4 rounded-lg border border-success/35 bg-success/12 p-3 text-xs sm:text-sm text-success-text">
           {successMessage}
         </p>
       )}
 
       {errorMessage && (
-        <p role="alert" className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-700 dark:text-red-300">
+        <p role="alert" className="mt-4 rounded-lg border border-danger/35 bg-danger/12 p-3 text-xs sm:text-sm text-danger-text">
           {errorMessage}
         </p>
       )}
       </div>
 
-      <div className="mt-5 flex items-center justify-end gap-3">
+      <div className="mt-5 flex items-center justify-end gap-2.5">
         {(isEditing || inModal) && (
           <button
             type="button"
             onClick={handleCancel}
             disabled={isBusy}
-            className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+            className="rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             Cancelar
           </button>
@@ -408,7 +415,7 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
         <button
           type="submit"
           disabled={isBusy}
-          className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-500 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer shadow-xs"
+          className="rounded-lg bg-primary px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
         >
           {isUploading
             ? "Enviando foto..."

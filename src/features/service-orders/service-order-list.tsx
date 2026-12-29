@@ -210,7 +210,114 @@ export function ServiceOrderList({
                 </h2>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="hidden lg:block overflow-x-auto rounded-lg border border-border bg-surface">
+                <table className="w-full border-collapse text-left">
+                    <thead>
+                        <tr className="border-b border-border bg-surface-subtle/50 text-[11px] font-semibold uppercase tracking-wider text-muted">
+                            <th scope="col" className="px-3.5 py-2.5">Ordem</th>
+                            <th scope="col" className="px-3.5 py-2.5">Equipamento</th>
+                            <th scope="col" className="px-3.5 py-2.5">Status</th>
+                            <th scope="col" className="px-3.5 py-2.5">Prioridade</th>
+                            <th scope="col" className="px-3.5 py-2.5">Prazo</th>
+                            <th scope="col" className="px-3.5 py-2.5 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border text-xs">
+                        {orders.map((order) => (
+                            <tr
+                                key={order.id}
+                                className="transition-colors hover:bg-surface-subtle/40"
+                            >
+                                <td className="px-3.5 py-2.5 max-w-[280px]">
+                                    <Link
+                                        href={`/ordens/${order.id}`}
+                                        className="block truncate font-semibold text-foreground hover:underline"
+                                    >
+                                        {order.title}
+                                    </Link>
+                                    {order.description && (
+                                        <p className="mt-0.5 truncate text-[11px] text-muted">
+                                            {order.description}
+                                        </p>
+                                    )}
+                                </td>
+                                <td className="px-3.5 py-2.5 max-w-[210px]">
+                                    <p className="truncate font-medium text-foreground">
+                                        {order.equipment.name}
+                                    </p>
+                                    <p className="mt-0.5 truncate text-[11px] text-muted">
+                                        <span className="font-mono">{order.equipment.patrimony_code}</span> · {order.equipment.location}
+                                    </p>
+                                </td>
+                                <td className="px-3.5 py-2.5 whitespace-nowrap">
+                                    <select
+                                        value={order.status}
+                                        disabled={updatingStatusOrderId === order.id}
+                                        onChange={(event) =>
+                                            handleStatusChange(
+                                                order.id,
+                                                event.target.value as ServiceOrderStatus,
+                                            )
+                                        }
+                                        aria-label={`Alterar status da ordem ${order.title}`}
+                                        className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold outline-none transition disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${serviceOrderStatusStyles[order.status]}`}
+                                    >
+                                        <option value="open" className="bg-surface text-foreground">
+                                            {serviceOrderStatusLabels.open}
+                                        </option>
+                                        <option value="in_progress" className="bg-surface text-foreground">
+                                            {serviceOrderStatusLabels.in_progress}
+                                        </option>
+                                        <option value="closed" className="bg-surface text-foreground">
+                                            {serviceOrderStatusLabels.closed}
+                                        </option>
+                                    </select>
+                                </td>
+                                <td className="px-3.5 py-2.5 whitespace-nowrap">
+                                    <span
+                                        className={`inline-block rounded-md border px-2 py-0.5 text-[11px] font-medium ${serviceOrderPriorityStyles[order.priority]}`}
+                                    >
+                                        {serviceOrderPriorityLabels[order.priority]}
+                                    </span>
+                                </td>
+                                <td className="px-3.5 py-2.5 whitespace-nowrap">
+                                    <div className="flex flex-col items-start gap-0.5">
+                                        <ServiceOrderDeadlineBadge
+                                            dueDate={order.due_date}
+                                            status={order.status}
+                                        />
+                                        {order.due_date && order.status !== 'closed' && (
+                                            <span className="font-mono tabular-nums text-[10px] text-muted">
+                                                {formatDateOnlyPtBr(order.due_date)}
+                                            </span>
+                                        )}
+                                    </div>
+                                </td>
+                                <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
+                                    <div className="inline-flex items-center justify-end gap-2.5">
+                                        <Link
+                                            href={`/ordens/${order.id}`}
+                                            className="font-semibold text-foreground hover:underline"
+                                        >
+                                            Detalhes
+                                        </Link>
+                                        <button
+                                            type="button"
+                                            onClick={() => openDeleteModal(order.id)}
+                                            disabled={deletingOrderId === order.id}
+                                            className="text-danger-text/85 hover:text-danger-text transition-colors disabled:opacity-50 cursor-pointer"
+                                        >
+                                            {deletingOrderId === order.id ? 'Excluindo...' : 'Excluir'}
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            <div className="space-y-2.5 lg:hidden">
                 {orders.map((order) => (
                     <article
                         key={order.id}

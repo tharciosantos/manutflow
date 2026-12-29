@@ -252,6 +252,7 @@ export function ServiceOrderPageContent({ isFormModalOpen, setIsFormModalOpen }:
                 <ServiceOrderForm
                     onCreated={handleFormCreated}
                     onCancel={() => setIsFormModalOpen(false)}
+                    inModal
                 />
             </Modal>
         </div>

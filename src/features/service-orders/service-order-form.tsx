@@ -7,6 +7,7 @@ type ServiceOrderFormProps = {
     onCreated: () => Promise<void>;
     /** AUD-25: chamado pelo "Cancelar" quando o form vive dentro de um Modal. */
     onCancel?: () => void;
+    inModal?: boolean;
 };
 
 const priorities = [
@@ -16,7 +17,7 @@ const priorities = [
     { value: 'critical', label: 'Crítica' },
 ];
 
-export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps) {
+export function ServiceOrderForm({ onCreated, onCancel, inModal }: ServiceOrderFormProps) {
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [equipmentId, setEquipmentId] = useState('');
@@ -89,29 +90,37 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
         <form
             id="service-order-form"
             onSubmit={handleSubmit}
-            className="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-800 dark:bg-slate-950/70"
+            className={
+                inModal
+                    ? 'mt-2'
+                    : 'scroll-mt-24 rounded-xl border border-border bg-surface p-4 sm:p-5'
+            }
         >
-            <div className="mb-5 flex flex-col gap-2 sm:mb-6 sm:flex-row sm:items-start sm:justify-between">
+            <div className={inModal ? 'mb-4' : 'mb-4 flex flex-col gap-2 sm:mb-5 sm:flex-row sm:items-start sm:justify-between'}>
                 <div>
-                    <span className="rounded-full border border-teal-500/30 bg-teal-500/10 px-3 py-1 text-xs font-medium text-teal-700 dark:text-teal-300">
-                        Nova OS
-                    </span>
+                    {!inModal && (
+                        <>
+                            <span className="inline-block rounded-md border border-border bg-surface-subtle px-2.5 py-0.5 text-[11px] font-medium text-muted">
+                                Nova OS
+                            </span>
 
-                    <h2 className="mt-3 text-xl font-semibold text-slate-900 dark:text-white">
-                        Abrir ordem de serviço
-                    </h2>
+                            <h2 className="mt-2.5 text-lg font-semibold text-foreground">
+                                Abrir ordem de serviço
+                            </h2>
+                        </>
+                    )}
 
-                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                    <p className={`${inModal ? '' : 'mt-1'} text-xs sm:text-sm text-muted`}>
                         Registre uma solicitação de manutenção vinculada a um equipamento.
                     </p>
                 </div>
             </div>
 
-            <div className="grid gap-3 sm:gap-4">
+            <div className="grid gap-3.5">
                 <div>
                     <label
                         htmlFor="title"
-                        className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                        className="mb-1.5 block text-xs font-medium text-muted"
                     >
                         Título
                     </label>
@@ -123,7 +132,7 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                         onChange={(event) => setTitle(event.target.value)}
                         placeholder="Ex: Troca de correia"
                         required
-                        className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-600"
+                        className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground"
                     />
                 </div>
 
@@ -137,11 +146,11 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                     />
                 </div>
 
-                <div className="grid gap-3 sm:gap-4 sm:grid-cols-2">
+                <div className="grid gap-3.5 sm:grid-cols-2">
                     <div>
                         <label
                             htmlFor="priority"
-                            className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                            className="mb-1.5 block text-xs font-medium text-muted"
                         >
                             Prioridade
                         </label>
@@ -150,10 +159,10 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                             id="priority"
                             value={priority}
                             onChange={(event) => setPriority(event.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-500 cursor-pointer dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                            className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition focus:border-foreground cursor-pointer"
                         >
                             {priorities.map((item) => (
-                                <option key={item.value} value={item.value}>
+                                <option key={item.value} value={item.value} className="bg-surface text-foreground">
                                     {item.label}
                                 </option>
                             ))}
@@ -163,9 +172,9 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                     <div>
                         <label
                             htmlFor="due-date"
-                            className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                            className="mb-1.5 block text-xs font-medium text-muted"
                         >
-                            Prazo <span className="font-normal text-slate-400 dark:text-slate-500">(opcional)</span>
+                            Prazo <span className="font-normal text-muted">(opcional)</span>
                         </label>
 
                         <input
@@ -173,7 +182,7 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                             type="date"
                             value={dueDate}
                             onChange={(event) => setDueDate(event.target.value)}
-                            className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-teal-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:[color-scheme:dark]"
+                            className="w-full rounded-lg border border-border bg-background px-3 py-2 font-mono text-sm text-foreground outline-none transition focus:border-foreground"
                         />
                     </div>
                 </div>
@@ -181,7 +190,7 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                 <div>
                     <label
                         htmlFor="description"
-                        className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300"
+                        className="mb-1.5 block text-xs font-medium text-muted"
                     >
                         Descrição
                     </label>
@@ -192,30 +201,30 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                         onChange={(event) => setDescription(event.target.value)}
                         placeholder="Descreva o problema ou serviço necessário."
                         rows={4}
-                        className="w-full resize-none rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:bg-white dark:focus:bg-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-600"
+                        className="w-full resize-none rounded-lg border border-border bg-background px-3 py-2 text-sm text-foreground outline-none transition placeholder:text-muted focus:border-foreground"
                     />
                 </div>
             </div>
 
             {errorMessage && (
-                <p className="mt-4 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-300">
+                <p className="mt-4 rounded-lg border border-danger/35 bg-danger/12 p-3 text-xs sm:text-sm text-danger-text">
                     {errorMessage}
                 </p>
             )}
 
             {successMessage && (
-                <p className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-sm text-emerald-700 dark:text-emerald-300">
+                <p className="mt-4 rounded-lg border border-success/35 bg-success/12 p-3 text-xs sm:text-sm text-success-text">
                     {successMessage}
                 </p>
             )}
 
-            <div className="mt-5 flex justify-end gap-3">
+            <div className="mt-5 flex justify-end gap-2.5">
                 {onCancel && (
                     <button
                         type="button"
                         onClick={onCancel}
                         disabled={isSubmitting}
-                        className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+                        className="rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                     >
                         Cancelar
                     </button>
@@ -223,7 +232,7 @@ export function ServiceOrderForm({ onCreated, onCancel }: ServiceOrderFormProps)
                 <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-500 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer shadow-xs"
+                    className="rounded-lg bg-primary px-3.5 py-2 text-xs sm:text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
                 >
                     {isSubmitting ? 'Cadastrando...' : 'Abrir ordem'}
                 </button>

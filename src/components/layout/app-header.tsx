@@ -4,14 +4,16 @@ import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { useEffect, useMemo, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { ThemeSwitcher } from "@/components/ui/theme-switcher";
+import { CommandPalette } from "@/components/ui/command-palette";
 
 export function AppHeader() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [userName, setUserName] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
   const supabase = useMemo(() => createClient(), []);
@@ -83,6 +85,19 @@ export function AppHeader() {
 
         {/* Desktop User Area */}
         <div className="hidden items-center gap-2.5 md:flex">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            aria-label="Abrir busca rápida"
+            className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-2.5 py-1 text-xs text-muted transition-colors hover:border-border-strong hover:text-foreground cursor-pointer"
+          >
+            <Search className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Buscar...</span>
+            <kbd className="rounded border border-border bg-surface-subtle px-1 py-0.5 font-mono text-[10px] text-muted">
+              Ctrl K
+            </kbd>
+          </button>
+
           {userEmail && (
             <div className="flex items-center gap-2 text-xs text-muted">
               <span className="flex h-6 w-6 items-center justify-center rounded-md border border-border bg-surface-subtle text-[11px] font-semibold text-foreground">
@@ -117,6 +132,15 @@ export function AppHeader() {
 
         {/* Mobile Menu & Theme Button */}
         <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={() => setCommandOpen(true)}
+            className="flex h-8 w-8 items-center justify-center rounded-md border border-border bg-surface text-muted hover:text-foreground cursor-pointer"
+            aria-label="Abrir busca rápida"
+          >
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </button>
+
           <ThemeSwitcher />
 
           <button
@@ -178,6 +202,8 @@ export function AppHeader() {
           </nav>
         </div>
       )}
+
+      <CommandPalette open={commandOpen} onOpenChange={setCommandOpen} />
     </header>
   );
 }

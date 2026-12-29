@@ -35,9 +35,9 @@ A landing é navegável sem login, com um simulador das três etapas de uma orde
 
 ### Dashboard operacional
 
-- **KPIs e SLAs** — equipamentos, ordens abertas e concluídas; atrasadas, vencendo hoje e nos próximos 7 dias, com atalho de 1 clique para o filtro correspondente em `/ordens`.
-- **Ordens urgentes e recentes** — as 3 com prazo mais crítico e as últimas abertas.
-- **Gráfico semestral** — volume de ordens por mês em Recharts, carregado sob demanda para não pesar na landing.
+- **Ação primeiro (SLAs e urgências)** — prazos críticos (*atrasadas*, *vencem hoje* e *próximos 7 dias*, com atalho de 1 clique para o filtro correspondente em `/ordens`), ordens com prazo mais urgente e distribuição por prioridade no topo do painel.
+- **KPIs, histórico e gráfico semestral** — totais de equipamentos, ordens abertas e concluídas, últimas atividades e volume mensal em Recharts (carregado sob demanda para não pesar na landing).
+- **Tema operacional claro e escuro** — interface neutra e densa com tokens CSS centralizados (`next-themes`, modo escuro por padrão com alternador no cabeçalho) e cores semânticas reservadas a status, prioridade e alertas.
 - **Recarga ao voltar para a aba** (`visibilitychange`).
 
 ### Equipamentos
@@ -86,7 +86,7 @@ A landing é navegável sem login, com um simulador das três etapas de uma orde
 |---|---|
 | Framework | Next.js 16 (App Router, Server Components) |
 | Linguagem | TypeScript 5 em modo `strict` |
-| Estilização | Tailwind CSS 4 |
+| Estilização | Tailwind CSS 4 + tokens CSS (`next-themes` claro/escuro) e `lucide-react` |
 | Banco | PostgreSQL (Supabase), com RLS e migrations versionadas |
 | Auth | Supabase Auth (SSR, sessão em cookies) |
 | Storage | Supabase Storage, bucket privado |

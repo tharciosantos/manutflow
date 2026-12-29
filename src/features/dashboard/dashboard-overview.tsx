@@ -19,7 +19,7 @@ import { fetchWithRetry } from '@/lib/fetch-with-retry';
 const DashboardMonthlyChart = dynamic(() => import('./dashboard-monthly-chart'), {
     ssr: false,
     loading: () => (
-        <div className="h-full flex items-center justify-center text-xs font-mono text-slate-500 dark:text-slate-400">
+        <div className="h-full flex items-center justify-center text-xs text-muted">
             Carregando gráfico...
         </div>
     ),
@@ -86,11 +86,30 @@ async function fetchDashboardSummary(): Promise<DashboardSummary> {
     return response.json();
 }
 
-const priorityConfig: Record<string, { label: string; color: string; barColor: string }> = {
-    low: { label: 'Baixa', color: 'text-slate-600 dark:text-slate-400', barColor: '#64748b' },
-    medium: { label: 'Média', color: 'text-amber-600 dark:text-amber-400', barColor: '#f59e0b' },
-    high: { label: 'Alta', color: 'text-orange-600 dark:text-orange-400', barColor: '#f97316' },
-    critical: { label: 'Crítica', color: 'text-red-600 dark:text-red-400', barColor: '#ef4444' },
+const priorityConfig: Record<
+    ServiceOrderPriority,
+    { label: string; color: string; barClassName: string }
+> = {
+    low: {
+        label: 'Baixa',
+        color: 'text-muted',
+        barClassName: 'bg-muted',
+    },
+    medium: {
+        label: 'Média',
+        color: 'text-warning-text',
+        barClassName: 'border border-warning bg-transparent',
+    },
+    high: {
+        label: 'Alta',
+        color: 'text-warning-text',
+        barClassName: 'bg-warning',
+    },
+    critical: {
+        label: 'Crítica',
+        color: 'text-danger-text',
+        barClassName: 'bg-danger',
+    },
 };
 
 function formatDate(dateStr: string) {
@@ -164,13 +183,13 @@ export function DashboardOverview() {
 
     if (isLoading) {
         return (
-            <div className="space-y-6">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                     {[1, 2, 3].map((i) => (
-                        <div key={i} className="animate-pulse rounded-xl border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900/40">
-                            <div className="h-3 w-20 rounded bg-slate-200 dark:bg-slate-800" />
-                            <div className="mt-3 h-8 w-16 rounded bg-slate-200 dark:bg-slate-800" />
-                            <div className="mt-2 h-3 w-32 rounded bg-slate-200/60 dark:bg-slate-800/60" />
+                        <div key={i} className="animate-pulse rounded-lg border border-border bg-surface p-4">
+                            <div className="h-3 w-20 rounded bg-surface-subtle" />
+                            <div className="mt-3 h-7 w-14 rounded bg-surface-subtle" />
+                            <div className="mt-2 h-3 w-28 rounded bg-surface-subtle/70" />
                         </div>
                     ))}
                 </div>
@@ -180,12 +199,12 @@ export function DashboardOverview() {
 
     if (errorMessage) {
         return (
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-red-500/30 bg-red-500/10 p-4">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-lg border border-danger/35 bg-danger/12 p-4">
                 <div className="flex items-center gap-3">
-                    <AlertCircle className="h-5 w-5 shrink-0 text-red-500 dark:text-red-400" />
+                    <AlertCircle className="h-4 w-4 shrink-0 text-danger-text" />
                     <div>
-                        <p className="text-xs sm:text-sm font-medium text-red-700 dark:text-red-300">{errorMessage}</p>
-                        <p className="text-[11px] text-red-600/80 dark:text-red-400/70 mt-0.5">
+                        <p className="text-xs sm:text-sm font-medium text-danger-text">{errorMessage}</p>
+                        <p className="text-[11px] text-danger-text/80 mt-0.5">
                             Ocorreu uma instabilidade temporária na consulta dos indicadores.
                         </p>
                     </div>
@@ -193,7 +212,7 @@ export function DashboardOverview() {
                 <button
                     type="button"
                     onClick={() => void loadData()}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-500/30 bg-white px-3.5 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 active:scale-95 transition-all shadow-xs dark:border-red-500/40 dark:bg-slate-900 dark:text-red-300 dark:hover:bg-slate-800 cursor-pointer shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-md border border-danger/35 bg-surface px-3 py-1.5 text-xs font-semibold text-danger-text hover:bg-danger/10 active:scale-95 transition-all cursor-pointer shrink-0"
                 >
                     <RefreshCw className="h-3.5 w-3.5" />
                     <span>Tentar novamente</span>
@@ -205,14 +224,162 @@ export function DashboardOverview() {
     const s = summary!;
 
     return (
-        <div className="space-y-3.5">
-            {/* 3 Stat Cards Principais */}
+        <div className="space-y-4">
+            {/* 1. Ação imediata: Prazos das Ordens */}
+            <section className="space-y-2">
+                <div className="flex items-center justify-between">
+                    <h2 className="text-xs font-semibold uppercase tracking-wider text-muted">Prazos das ordens</h2>
+                    <Link
+                        href="/ordens"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-foreground hover:underline"
+                    >
+                        <span>Ver todas</span>
+                        <ArrowUpRight className="h-3 w-3" />
+                    </Link>
+                </div>
+
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <Link
+                        href="/ordens?deadline=overdue"
+                        className="rounded-lg border border-border bg-surface p-3 transition-colors hover:border-danger/50"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-danger-text">Atrasadas</span>
+                            <span className="text-[10px] text-muted">SLA expirado</span>
+                        </div>
+                        <strong className={`mt-1 block font-mono text-lg sm:text-xl font-bold tabular-nums ${s.overdueServiceOrders > 0 ? 'text-danger-text' : 'text-muted'}`}>
+                            {s.overdueServiceOrders}
+                        </strong>
+                    </Link>
+
+                    <Link
+                        href="/ordens?deadline=today"
+                        className="rounded-lg border border-border bg-surface p-3 transition-colors hover:border-warning/50"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-warning-text">Vencem hoje</span>
+                            <span className="text-[10px] text-muted">Ação imediata</span>
+                        </div>
+                        <strong className={`mt-1 block font-mono text-lg sm:text-xl font-bold tabular-nums ${s.dueTodayServiceOrders > 0 ? 'text-warning-text' : 'text-muted'}`}>
+                            {s.dueTodayServiceOrders}
+                        </strong>
+                    </Link>
+
+                    <Link
+                        href="/ordens?deadline=next_7_days"
+                        className="rounded-lg border border-border bg-surface p-3 transition-colors hover:border-border-strong"
+                    >
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground">Próximos 7 dias</span>
+                            <span className="text-[10px] text-muted">Programadas</span>
+                        </div>
+                        <strong className={`mt-1 block font-mono text-lg sm:text-xl font-bold tabular-nums ${s.dueNextSevenDaysServiceOrders > 0 ? 'text-foreground' : 'text-muted'}`}>
+                            {s.dueNextSevenDaysServiceOrders}
+                        </strong>
+                    </Link>
+                </div>
+            </section>
+
+            {/* 2. Fila de Ação: Ordens Urgentes + Distribuição por Prioridade */}
+            <div className="grid gap-3.5 lg:grid-cols-3">
+                <section className="min-w-0 rounded-lg border border-border bg-surface p-3.5 sm:p-4 space-y-2.5 lg:col-span-2">
+                    <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Ordens com prazo mais urgente</h3>
+                        <Link
+                            href="/ordens?sort=due_asc"
+                            className="text-[11px] font-semibold text-foreground hover:underline shrink-0"
+                        >
+                            Ver por prazo
+                        </Link>
+                    </div>
+
+                    <div className="space-y-2">
+                        {s.urgentOrders.length === 0 ? (
+                            <p className="text-xs text-muted py-2">Nenhum prazo urgente no momento.</p>
+                        ) : (
+                            s.urgentOrders.slice(0, 3).map((order) => {
+                                const equipmentName = Array.isArray(order.equipment)
+                                    ? order.equipment[0]?.name
+                                    : order.equipment?.name;
+
+                                return (
+                                    <Link
+                                        key={order.id}
+                                        href={`/ordens/${order.id}`}
+                                        className="flex flex-col gap-2 rounded-md border border-border bg-background p-2.5 transition-colors hover:border-border-strong hover:bg-surface-subtle sm:flex-row sm:items-center sm:justify-between"
+                                    >
+                                        <div className="min-w-0 flex-1">
+                                            <p className="truncate text-xs font-semibold text-foreground">
+                                                {order.title}
+                                            </p>
+                                            <p className="mt-0.5 truncate text-[11px] text-muted">
+                                                {`${equipmentName ?? 'Equipamento não informado'} · ${serviceOrderPriorityLabels[order.priority]}`}
+                                            </p>
+                                        </div>
+
+                                        <div className="self-start sm:self-auto shrink-0">
+                                            <ServiceOrderDeadlineBadge
+                                                dueDate={order.due_date}
+                                                status={order.status}
+                                            />
+                                        </div>
+                                    </Link>
+                                );
+                            })
+                        )}
+                    </div>
+                </section>
+
+                {/* Prioridades */}
+                <section className="min-w-0 rounded-lg border border-border bg-surface p-3.5 sm:p-4">
+                    <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground mb-3">Por Prioridade</h3>
+
+                    <div className="space-y-2.5">
+                        {(['critical', 'high', 'medium', 'low'] as const).map((priorityKey) => {
+                            const config = priorityConfig[priorityKey];
+                            const count =
+                                priorityKey === 'critical'
+                                    ? s.criticalPriorityServiceOrders
+                                    : priorityKey === 'high'
+                                        ? s.highPriorityServiceOrders
+                                        : priorityKey === 'medium'
+                                            ? s.mediumPriorityServiceOrders
+                                            : s.lowPriorityServiceOrders;
+
+                            const percent = s.totalServiceOrders > 0
+                                ? Math.round((count / s.totalServiceOrders) * 100)
+                                : 0;
+
+                            return (
+                                <div key={priorityKey} className="space-y-1">
+                                    <div className="flex items-center justify-between text-xs">
+                                        <span className={`font-semibold ${config.color}`}>{config.label}</span>
+                                        <span className="font-mono tabular-nums text-foreground text-[11px]">
+                                            {count} <span className="text-muted">({percent}%)</span>
+                                        </span>
+                                    </div>
+                                    <div className="h-2 w-full overflow-hidden rounded-full bg-surface-subtle">
+                                        {percent > 0 && (
+                                            <div
+                                                className={`h-full rounded-full transition-all duration-300 ${config.barClassName}`}
+                                                style={{ width: `${percent}%` }}
+                                            />
+                                        )}
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </section>
+            </div>
+
+            {/* 3. Totais Operacionais */}
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 <StatusCard
                     title="Equipamentos"
                     value={String(s.totalEquipments)}
                     description="Ativos cadastrados"
-                    valueClassName="text-slate-900 dark:text-slate-100"
+                    valueClassName="text-foreground"
                 />
 
                 <StatusCard
@@ -221,7 +388,7 @@ export function DashboardOverview() {
                     description="Aguardando atendimento"
                     trend={s.criticalPriorityServiceOrders > 0 ? `${s.criticalPriorityServiceOrders} críticas` : ''}
                     trendUp={false}
-                    valueClassName="text-amber-600 dark:text-amber-400"
+                    valueClassName="text-warning-text"
                 />
 
                 <StatusCard
@@ -230,213 +397,63 @@ export function DashboardOverview() {
                     description={`${s.completionRate}% taxa de resolução`}
                     trend={s.totalServiceOrders > 0 ? `${s.totalServiceOrders} total` : ''}
                     trendUp
-                    valueClassName="text-emerald-600 dark:text-emerald-400"
+                    valueClassName="text-success-text"
                 />
             </div>
 
-            {/* Prazos das Ordens */}
-            <section className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">Prazos das ordens</h2>
-                    <Link
-                        href="/ordens"
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:underline"
-                    >
-                        <span>Ver todas</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                    </Link>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2.5">
-                    <Link
-                        href="/ordens?deadline=overdue"
-                        className="rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3 transition-colors hover:border-red-500/50 hover:bg-red-50/50 shadow-xs dark:border-slate-800/80 dark:bg-slate-900/50 dark:hover:bg-slate-900/80"
-                    >
-                        <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold uppercase tracking-wider text-red-600 dark:text-red-400">Atrasadas</span>
-                            <span className="hidden sm:inline text-[9px] font-mono text-slate-500">SLA expirado</span>
-                        </div>
-                        <strong className={`mt-0.5 block font-mono text-lg sm:text-xl font-bold tabular-nums ${s.overdueServiceOrders > 0 ? 'text-red-600 dark:text-red-400' : 'text-slate-400 dark:text-slate-500'}`}>
-                            {s.overdueServiceOrders}
-                        </strong>
-                    </Link>
-
-                    <Link
-                        href="/ordens?deadline=today"
-                        className="rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3 transition-colors hover:border-amber-500/50 hover:bg-amber-50/50 shadow-xs dark:border-slate-800/80 dark:bg-slate-900/50 dark:hover:bg-slate-900/80"
-                    >
-                        <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Vencem hoje</span>
-                            <span className="hidden sm:inline text-[9px] font-mono text-slate-500">Ação imediata</span>
-                        </div>
-                        <strong className={`mt-0.5 block font-mono text-lg sm:text-xl font-bold tabular-nums ${s.dueTodayServiceOrders > 0 ? 'text-amber-600 dark:text-amber-300' : 'text-slate-400 dark:text-slate-500'}`}>
-                            {s.dueTodayServiceOrders}
-                        </strong>
-                    </Link>
-
-                    <Link
-                        href="/ordens?deadline=next_7_days"
-                        className="rounded-lg border border-slate-200 bg-white p-2.5 sm:p-3 transition-colors hover:border-sky-500/50 hover:bg-sky-50/50 shadow-xs dark:border-slate-800/80 dark:bg-slate-900/50 dark:hover:bg-slate-900/80"
-                    >
-                        <div className="flex items-center justify-between">
-                            <span className="text-[11px] font-semibold uppercase tracking-wider text-sky-600 dark:text-sky-400">Próximos 7 dias</span>
-                            <span className="hidden sm:inline text-[9px] font-mono text-slate-500">Programadas</span>
-                        </div>
-                        <strong className={`mt-0.5 block font-mono text-lg sm:text-xl font-bold tabular-nums ${s.dueNextSevenDaysServiceOrders > 0 ? 'text-sky-600 dark:text-sky-300' : 'text-slate-400 dark:text-slate-500'}`}>
-                            {s.dueNextSevenDaysServiceOrders}
-                        </strong>
-                    </Link>
-                </div>
-            </section>
-
-            {/* Grid Principal: Gráfico + Prioridades & Ordens Urgentes */}
+            {/* 4. Histórico: Gráfico Semestral + Últimas Atividades */}
             <div className="grid gap-3.5 lg:grid-cols-3">
-                {/* Coluna Esquerda (2/3): Gráfico + Ordens com Prazo Urgente */}
-                <div className="space-y-3.5 lg:col-span-2 flex flex-col justify-between">
-                    {/* Gráfico de ordens por mês */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                        <div className="flex items-center justify-between mb-2">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-300">Ordens nos últimos 6 meses</h3>
-                            <span className="text-[10px] font-mono text-slate-500">Histórico</span>
-                        </div>
+                <section className="min-w-0 rounded-lg border border-border bg-surface p-3.5 sm:p-4 lg:col-span-2">
+                    <div className="flex items-center justify-between mb-2">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Ordens nos últimos 6 meses</h3>
+                        <span className="text-[10px] text-muted">Histórico</span>
+                    </div>
 
-                        <div className="h-36 sm:h-40">
-                            {s.ordersByMonth.some((m) => m.count > 0) ? (
-                                <DashboardMonthlyChart data={s.ordersByMonth} />
-                            ) : (
-                                <div className="h-full flex items-center justify-center text-xs text-slate-500 dark:text-slate-400 font-mono">
-                                    Nenhuma ordem registrada no período.
-                                </div>
-                            )}
-                        </div>
-                    </section>
+                    <div className="h-36 sm:h-40">
+                        {s.ordersByMonth.some((m) => m.count > 0) ? (
+                            <DashboardMonthlyChart data={s.ordersByMonth} />
+                        ) : (
+                            <div className="h-full flex items-center justify-center text-xs text-muted">
+                                Nenhuma ordem registrada no período.
+                            </div>
+                        )}
+                    </div>
+                </section>
 
-                    {/* Ordens com Prazo Urgente */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 space-y-2 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                        <div className="flex items-center justify-between">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-300">Ordens com prazo mais urgente</h3>
-                            <Link
-                                href="/ordens?sort=due_asc"
-                                className="text-[11px] font-semibold text-teal-600 dark:text-teal-400 hover:underline"
-                            >
-                                Ver por prazo
-                            </Link>
-                        </div>
+                <section className="min-w-0 rounded-lg border border-border bg-surface p-3.5 sm:p-4">
+                    <div className="flex items-center justify-between mb-2.5">
+                        <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">Últimas Atividades</h3>
+                        <span className="text-[10px] text-muted">Recentes</span>
+                    </div>
 
-                        <div className="space-y-1.5">
-                            {s.urgentOrders.length === 0 ? (
-                                <p className="text-xs text-slate-500 py-1 font-mono">Nenhum prazo urgente no momento.</p>
-                            ) : (
-                                s.urgentOrders.slice(0, 3).map((order) => {
-                                    const equipmentName = Array.isArray(order.equipment)
-                                        ? order.equipment[0]?.name
-                                        : order.equipment?.name;
-
-                                    return (
-                                        <Link
-                                            key={order.id}
-                                            href={`/ordens/${order.id}`}
-                                            className="flex flex-col gap-1.5 rounded-lg border border-slate-200 bg-slate-50/70 p-2.5 transition-colors hover:border-teal-500/40 hover:bg-slate-100 dark:border-slate-800/80 dark:bg-slate-950/40 dark:hover:border-slate-700 dark:hover:bg-slate-900/60 sm:flex-row sm:items-center sm:justify-between"
-                                        >
-                                            <div className="min-w-0 flex-1">
-                                                <p className="truncate text-xs font-semibold text-slate-900 dark:text-slate-200">
-                                                    {order.title}
-                                                </p>
-                                                <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400">
-                                                    {`${equipmentName ?? 'Equipamento não informado'} · ${serviceOrderPriorityLabels[order.priority]}`}
-                                                </p>
-                                            </div>
-
-                                            <ServiceOrderDeadlineBadge
-                                                dueDate={order.due_date}
-                                                status={order.status}
-                                            />
-                                        </Link>
-                                    );
-                                })
-                            )}
-                        </div>
-                    </section>
-                </div>
-
-                {/* Coluna Direita (1/3): Prioridades + Últimas Atividades */}
-                <div className="space-y-3.5 flex flex-col justify-between">
-                    {/* Prioridades */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                        <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-300 mb-2.5">Por Prioridade</h3>
-
-                        <div className="space-y-2">
-                            {(['critical', 'high', 'medium', 'low'] as const).map((priorityKey) => {
-                                const config = priorityConfig[priorityKey];
-                                const count =
-                                    priorityKey === 'critical'
-                                        ? s.criticalPriorityServiceOrders
-                                        : priorityKey === 'high'
-                                            ? s.highPriorityServiceOrders
-                                            : priorityKey === 'medium'
-                                                ? s.mediumPriorityServiceOrders
-                                                : s.lowPriorityServiceOrders;
-
-                                const percent = s.totalServiceOrders > 0
-                                    ? Math.round((count / s.totalServiceOrders) * 100)
-                                    : 0;
+                    <div className="space-y-2">
+                        {s.recentOrders.length === 0 ? (
+                            <p className="text-xs text-muted py-1">Nenhuma atividade recente.</p>
+                        ) : (
+                            s.recentOrders.slice(0, 3).map((order) => {
+                                const equipmentName = Array.isArray(order.equipment)
+                                    ? order.equipment[0]?.name
+                                    : order.equipment?.name;
 
                                 return (
-                                    <div key={priorityKey} className="space-y-1">
-                                        <div className="flex items-center justify-between text-xs">
-                                            <span className={`font-semibold ${config.color}`}>{config.label}</span>
-                                            <span className="font-mono text-slate-600 dark:text-slate-400 text-[11px]">
-                                                {count} <span className="text-slate-400">({percent}%)</span>
-                                            </span>
+                                    <div key={order.id} className="flex items-start justify-between gap-2 border-b border-border pb-2 last:border-0 last:pb-0">
+                                        <div className="min-w-0 flex-1">
+                                            <p className="truncate text-xs font-medium text-foreground">
+                                                {order.title}
+                                            </p>
+                                            <p className="truncate text-[10px] text-muted">
+                                                {equipmentName ?? 'Equipamento'}
+                                            </p>
                                         </div>
-                                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-                                            <div
-                                                className="h-full rounded-full transition-all duration-300"
-                                                style={{ width: `${percent}%`, backgroundColor: config.barColor }}
-                                            />
-                                        </div>
+                                        <span className="font-mono tabular-nums text-[10px] text-muted shrink-0">
+                                            {formatDate(order.created_at)}
+                                        </span>
                                     </div>
                                 );
-                            })}
-                        </div>
-                    </section>
-
-                    {/* Últimas Atividades */}
-                    <section className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-xs dark:border-slate-800 dark:bg-slate-900/60">
-                        <div className="flex items-center justify-between mb-2">
-                            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-300">Últimas Atividades</h3>
-                            <span className="text-[10px] font-mono text-slate-500">Recentes</span>
-                        </div>
-
-                        <div className="space-y-2">
-                            {s.recentOrders.length === 0 ? (
-                                <p className="text-xs text-slate-500 py-1 font-mono">Nenhuma atividade recente.</p>
-                            ) : (
-                                s.recentOrders.slice(0, 3).map((order) => {
-                                    const equipmentName = Array.isArray(order.equipment)
-                                        ? order.equipment[0]?.name
-                                        : order.equipment?.name;
-
-                                    return (
-                                        <div key={order.id} className="flex items-start justify-between gap-2 border-b border-slate-100 dark:border-slate-800/80 pb-2 last:border-0 last:pb-0">
-                                            <div className="min-w-0 flex-1">
-                                                <p className="truncate text-xs font-medium text-slate-900 dark:text-slate-200">
-                                                    {order.title}
-                                                </p>
-                                                <p className="truncate text-[10px] text-slate-500">
-                                                    {equipmentName ?? 'Equipamento'}
-                                                </p>
-                                            </div>
-                                            <span className="font-mono text-[10px] text-slate-500 shrink-0">
-                                                {formatDate(order.created_at)}
-                                            </span>
-                                        </div>
-                                    );
-                                })
-                            )}
-                        </div>
-                    </section>
-                </div>
+                            })
+                        )}
+                    </div>
+                </section>
             </div>
         </div>
     );

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
+import { toast } from 'sonner';
 import { AppShell } from '@/components/layout/app-shell';
 
 type Profile = {
@@ -78,8 +79,11 @@ export default function PerfilPage() {
 
             setProfile(result.profile);
             setSuccessMessage('Dados atualizados com sucesso.');
+            toast.success('Dados atualizados com sucesso.');
         } catch (error) {
-            setErrorMessage(error instanceof Error ? error.message : 'Erro ao salvar alterações.');
+            const message = error instanceof Error ? error.message : 'Erro ao salvar alterações.';
+            setErrorMessage(message);
+            toast.error(message);
         } finally {
             setIsSaving(false);
         }

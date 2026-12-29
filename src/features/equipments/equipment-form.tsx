@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState, useRef } from "react";
 import { Upload, X } from "lucide-react";
+import { toast } from "sonner";
 import type { Equipment } from "@/types/equipment";
 import { EquipmentPhoto } from "@/components/ui/equipment-photo";
 
@@ -172,11 +173,12 @@ export function EquipmentForm({ onEquipmentCreated, editingEquipment, onEditCanc
         setPreviewUrl(null);
       }
 
-      setSuccessMessage(
-        isEditing
-          ? "Equipamento atualizado com sucesso."
-          : "Equipamento cadastrado com sucesso.",
-      );
+      const message = isEditing
+        ? "Equipamento atualizado com sucesso."
+        : "Equipamento cadastrado com sucesso.";
+
+      setSuccessMessage(message);
+      toast.success(message);
 
       onEquipmentCreated();
     } catch (error) {

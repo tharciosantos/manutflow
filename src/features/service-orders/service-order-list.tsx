@@ -17,6 +17,7 @@ import { Pagination } from '@/components/ui/pagination';
 import { ServiceOrderDeadlineBadge } from './service-order-deadline-badge';
 import { formatDateOnlyPtBr } from './service-order-deadline';
 import { RefreshCw, AlertCircle } from 'lucide-react';
+import { toast } from 'sonner';
 
 type ServiceOrderListProps = {
     orders: ServiceOrder[];
@@ -78,9 +79,12 @@ export function ServiceOrderList({
 
             closeDeleteModal();
             await onRefresh();
+            toast.success('Ordem de serviço excluída.');
         } catch (error) {
-            setErrorMessageModal(error instanceof Error ? error.message : 'Não foi possível excluir a ordem de serviço.');
+            const message = error instanceof Error ? error.message : 'Não foi possível excluir a ordem de serviço.';
+            setErrorMessageModal(message);
             setIsErrorModalOpen(true);
+            toast.error(message);
             closeDeleteModal();
         }
     }
@@ -106,9 +110,12 @@ export function ServiceOrderList({
             }
 
             await onRefresh();
+            toast.success(`Status alterado para ${serviceOrderStatusLabels[status]}.`);
         } catch (error) {
-            setErrorMessageModal(error instanceof Error ? error.message : 'Não foi possível atualizar o status da ordem de serviço.');
+            const message = error instanceof Error ? error.message : 'Não foi possível atualizar o status da ordem de serviço.';
+            setErrorMessageModal(message);
             setIsErrorModalOpen(true);
+            toast.error(message);
         } finally {
             setUpdatingStatusOrderId('');
         }

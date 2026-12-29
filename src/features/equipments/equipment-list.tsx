@@ -12,6 +12,7 @@ import { Modal } from "@/components/ui/modal";
 import { Pagination } from "@/components/ui/pagination";
 import { EquipmentPhoto } from "@/components/ui/equipment-photo";
 import { RefreshCw, AlertCircle } from "lucide-react";
+import { toast } from "sonner";
 
 type EquipmentListProps = {
     equipments: Equipment[];
@@ -80,6 +81,7 @@ export function EquipmentList({
             closeDeleteModal();
             await onRefresh();
             setStatusMessage("Equipamento excluído com sucesso.");
+            toast.success("Equipamento excluído com sucesso.");
         } catch (error) {
             const message =
                 error instanceof Error
@@ -88,6 +90,7 @@ export function EquipmentList({
 
             setErrorMessageModal(message);
             setIsErrorModalOpen(true);
+            toast.error(message);
             closeDeleteModal();
         } finally {
             setIsDeleting(false);

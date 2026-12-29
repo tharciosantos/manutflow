@@ -52,15 +52,14 @@ describe('ServiceOrderPageContent', () => {
         fireEvent.change(screen.getByPlaceholderText('Buscar ordens...'), {
             target: { value: 'compressor' },
         });
-        fireEvent.change(screen.getByLabelText('Status'), {
-            target: { value: 'in_progress' },
-        });
-        fireEvent.change(screen.getByLabelText('Prioridade'), {
-            target: { value: 'critical' },
-        });
-        fireEvent.change(screen.getByLabelText('Prazo'), {
-            target: { value: 'overdue' },
-        });
+        fireEvent.click(screen.getByRole('combobox', { name: 'Status' }));
+        fireEvent.click(screen.getByRole('option', { name: 'Em andamento' }));
+
+        fireEvent.click(screen.getByRole('combobox', { name: 'Prioridade' }));
+        fireEvent.click(screen.getByRole('option', { name: 'Crítica' }));
+
+        fireEvent.click(screen.getByRole('combobox', { name: 'Prazo' }));
+        fireEvent.click(screen.getByRole('option', { name: 'Atrasadas' }));
 
         await waitFor(() => {
             expect(fetch).toHaveBeenLastCalledWith(
@@ -84,8 +83,8 @@ describe('ServiceOrderPageContent', () => {
         );
 
         await waitFor(() => {
-            expect(screen.getByLabelText('Prazo')).toHaveValue('today');
-            expect(screen.getByLabelText('Ordenar')).toHaveValue('due_asc');
+            expect(screen.getByRole('combobox', { name: 'Prazo' })).toHaveTextContent('Vencem hoje');
+            expect(screen.getByRole('combobox', { name: 'Ordenar' })).toHaveTextContent('Prazo mais próximo');
             expect(fetch).toHaveBeenLastCalledWith(
                 '/api/service-orders?page=1&limit=10&deadline=today&sort=due_asc',
             );

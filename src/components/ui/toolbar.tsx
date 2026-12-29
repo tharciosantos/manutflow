@@ -1,6 +1,7 @@
 'use client';
 
 import { Search } from "lucide-react";
+import { Select } from "@/components/ui/select";
 
 type ToolbarOption = {
   value: string;
@@ -82,22 +83,14 @@ export function Toolbar({
         <div className={isSingleInlineFilter ? "w-full sm:w-52 shrink-0" : "grid grid-cols-2 gap-2 sm:grid-cols-4"}>
           {activeFilters.map((filter) => (
             <div key={filter.label} className="relative">
-              <label htmlFor={`filter-${filter.label}`} className="sr-only">
-                {filter.label}
-              </label>
-              <select
+              <Select
                 id={`filter-${filter.label}`}
                 value={filter.value}
-                onChange={(event) => filter.onChange(event.target.value)}
-                className="w-full rounded-md border border-border bg-background px-2.5 py-1.5 text-xs text-foreground outline-none transition focus:border-foreground cursor-pointer"
-                aria-label={filter.label}
-              >
-                {filter.options.map((option) => (
-                  <option key={option.value} value={option.value} className="bg-surface text-foreground">
-                    {option.label}
-                  </option>
-                ))}
-              </select>
+                onValueChange={filter.onChange}
+                options={filter.options}
+                ariaLabel={filter.label}
+                triggerClassName="w-full"
+              />
             </div>
           ))}
         </div>

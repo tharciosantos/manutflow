@@ -1,6 +1,13 @@
 'use client';
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Select } from "@/components/ui/select";
+
+const limitOptions = [
+  { value: "10", label: "10/página" },
+  { value: "20", label: "20/página" },
+  { value: "50", label: "50/página" },
+];
 
 type PaginationProps = {
   page: number;
@@ -36,22 +43,13 @@ export function Pagination({
           {total === 1 ? 'registro' : 'registros'} no total
         </span>
 
-        <select
-          value={limit}
-          onChange={(event) => onLimitChange(Number(event.target.value))}
-          className="ml-2 rounded-md border border-border bg-surface px-2 py-1 font-mono text-xs text-foreground outline-none transition focus:border-foreground cursor-pointer"
-          aria-label="Itens por página"
-        >
-          <option value={10} className="bg-surface text-foreground">
-            10/página
-          </option>
-          <option value={20} className="bg-surface text-foreground">
-            20/página
-          </option>
-          <option value={50} className="bg-surface text-foreground">
-            50/página
-          </option>
-        </select>
+        <Select
+          value={String(limit)}
+          onValueChange={(value) => onLimitChange(Number(value))}
+          options={limitOptions}
+          ariaLabel="Itens por página"
+          triggerClassName="ml-2 bg-surface px-2 py-1 font-mono"
+        />
       </div>
 
       <div className="flex items-center gap-2">

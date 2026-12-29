@@ -19,6 +19,7 @@ import {
 import { ServiceOrderDeadlineBadge } from '@/features/service-orders/service-order-deadline-badge';
 import { formatDateOnlyPtBr } from '@/features/service-orders/service-order-deadline';
 import { ArrowRight } from 'lucide-react';
+import { toast } from 'sonner';
 
 type ServiceOrderDetailsPageProps = {
     params: Promise<{
@@ -150,17 +151,18 @@ export default function ServiceOrderDetailsPage({
 
             setServiceOrder(detailsResult.serviceOrder);
             setDueDateDraft(detailsResult.serviceOrder.due_date ?? '');
-            setDeadlineSuccess(
-                nextDueDate
-                    ? 'Prazo atualizado com sucesso.'
-                    : 'Prazo removido com sucesso.',
-            );
+            const successText = nextDueDate
+                ? 'Prazo atualizado com sucesso.'
+                : 'Prazo removido com sucesso.';
+            setDeadlineSuccess(successText);
+            toast.success(successText);
         } catch (error) {
-            setDeadlineError(
+            const errorText =
                 error instanceof Error
                     ? error.message
-                    : 'Não foi possível atualizar o prazo.',
-            );
+                    : 'Não foi possível atualizar o prazo.';
+            setDeadlineError(errorText);
+            toast.error(errorText);
         } finally {
             setIsUpdatingDeadline(false);
         }

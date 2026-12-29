@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { toast } from 'sonner';
 import { EquipmentPicker } from './equipment-picker';
 
 type ServiceOrderFormProps = {
@@ -72,6 +73,7 @@ export function ServiceOrderForm({ onCreated, onCancel, inModal }: ServiceOrderF
             setPriority('medium');
             setDueDate('');
             setSuccessMessage('Ordem de serviço cadastrada com sucesso.');
+            toast.success('Ordem de serviço cadastrada com sucesso.');
 
             await onCreated();
         } catch (error) {

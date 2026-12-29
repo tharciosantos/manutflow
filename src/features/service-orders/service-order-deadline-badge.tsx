@@ -19,7 +19,7 @@ export function ServiceOrderDeadlineBadge({
 
     return (
         <span
-            className={`rounded-full border px-2.5 py-1 text-[11px] font-medium sm:px-3 sm:text-xs ${serviceOrderDeadlineStyles[deadline.state]}`}
+            className={`rounded-md border px-2 py-0.5 text-[11px] font-medium ${serviceOrderDeadlineStyles[deadline.state]}`}
             title={exactDate}
         >
             {deadline.label}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ImageOff } from "lucide-react";
 
 type EquipmentPhotoProps = {
   src: string;
@@ -17,11 +18,9 @@ export function EquipmentPhoto({ src, alt, className }: EquipmentPhotoProps) {
       <span
         role="img"
         aria-label={`${alt} (imagem indisponível)`}
-        className={`${className} inline-flex items-center justify-center bg-slate-900 text-slate-500`}
+        className={`${className} inline-flex items-center justify-center bg-surface-subtle text-muted`}
       >
-        <svg aria-hidden="true" className="h-1/2 w-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="m3 16 5-5 4 4 3-3 6 6M5 5h14v14H5z" />
-        </svg>
+        <ImageOff aria-hidden="true" className="h-1/2 w-1/2" />
       </span>
     );
   }

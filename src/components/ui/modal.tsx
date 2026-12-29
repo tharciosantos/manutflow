@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef } from "react";
+import { AlertCircle, AlertTriangle, Info, Loader2, X } from "lucide-react";
 
 type ModalProps = {
   isOpen: boolean;
@@ -113,30 +114,27 @@ export function Modal({
   const variantStyles = {
     danger: {
       icon: (
-        <svg className="h-6 w-6 text-red-500 dark:text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
-        </svg>
+        <AlertTriangle className="h-5 w-5 text-danger-text" aria-hidden="true" />
       ),
+      iconContainer: "border border-danger/35 bg-danger/12",
       confirmButton:
-        "bg-red-600 hover:bg-red-500 focus:ring-red-500",
+        "bg-danger text-danger-foreground hover:opacity-90 focus:ring-danger",
     },
     warning: {
       icon: (
-        <svg className="h-6 w-6 text-amber-500 dark:text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008Z" />
-        </svg>
+        <AlertCircle className="h-5 w-5 text-warning-text" aria-hidden="true" />
       ),
+      iconContainer: "border border-warning/35 bg-warning/12",
       confirmButton:
-        "bg-amber-600 hover:bg-amber-500 focus:ring-amber-500",
+        "bg-warning text-warning-foreground hover:opacity-90 focus:ring-warning",
     },
     info: {
       icon: (
-        <svg className="h-6 w-6 text-teal-500 dark:text-teal-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25Z" />
-        </svg>
+        <Info className="h-5 w-5 text-foreground" aria-hidden="true" />
       ),
+      iconContainer: "border border-border bg-surface-subtle",
       confirmButton:
-        "bg-teal-600 hover:bg-teal-500 focus:ring-teal-500",
+        "bg-primary text-primary-foreground hover:opacity-90 focus:ring-foreground",
     },
   };
 
@@ -148,26 +146,24 @@ export function Modal({
       onClick={handleBackdropClick}
       aria-labelledby={titleId}
       tabIndex={-1}
-      className="fixed inset-0 m-auto h-fit max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-slate-200 bg-white p-0 shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900"
+      className="fixed inset-0 m-auto h-fit max-h-[90vh] w-full max-w-md overflow-y-auto rounded-xl border border-border bg-surface p-0 text-foreground shadow-2xl backdrop:bg-black/70 backdrop:backdrop-blur-xs"
     >
-      <div ref={contentRef} className="p-6">
+      <div ref={contentRef} className="p-5">
         {!hideClose && (
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
             aria-label="Fechar"
-            className="absolute right-4 top-4 cursor-pointer rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-60 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="absolute right-3.5 top-3.5 cursor-pointer rounded-md p-1.5 text-muted transition hover:bg-surface-subtle hover:text-foreground disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
+            <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
 
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-3.5">
           {!children && (
-            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${variant === 'danger' ? 'bg-red-500/10' : variant === 'warning' ? 'bg-amber-500/10' : 'bg-teal-500/10'}`}>
+            <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${styles.iconContainer}`}>
               {styles.icon}
             </div>
           )}
@@ -177,9 +173,9 @@ export function Modal({
               modal com children o X fica no topo, acima da primeira linha do
               form, então o recuo não é necessário e o conteúdo fica simétrico. */}
           <div className={`min-w-0 flex-1 ${hideClose || children ? "" : "pr-8"}`}>
-            <h2 id={titleId} className="text-lg font-semibold text-slate-900 dark:text-white">{title}</h2>
+            <h2 id={titleId} className="text-base font-semibold text-foreground">{title}</h2>
             {description && (
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{description}</p>
+              <p className="mt-1.5 text-xs sm:text-sm text-muted">{description}</p>
             )}
             {children}
           </div>
@@ -189,13 +185,13 @@ export function Modal({
       {!children && (
         <div
           data-modal-actions
-          className="flex flex-row items-center justify-center gap-3 border-t border-slate-200 bg-slate-50 px-6 py-4 dark:border-slate-800 dark:bg-slate-950/50"
+          className="flex flex-row items-center justify-end gap-2.5 border-t border-border bg-background/60 px-5 py-3.5"
         >
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="rounded-2xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+            className="rounded-lg border border-border bg-surface px-3.5 py-2 text-xs sm:text-sm font-medium text-foreground transition hover:bg-surface-subtle active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
           >
             {cancelLabel}
           </button>
@@ -203,14 +199,11 @@ export function Modal({
             type="button"
             onClick={onConfirm}
             disabled={isLoading}
-            className={`rounded-2xl px-4 py-2.5 text-sm font-medium text-white transition hover:opacity-90 active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-900 disabled:cursor-not-allowed disabled:opacity-60 ${styles.confirmButton}`}
+            className={`rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold transition active:scale-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-surface disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer ${styles.confirmButton}`}
           >
             {isLoading ? (
               <span className="flex items-center gap-2">
-                <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-              </svg>
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
               Processando...
             </span>
           ) : (

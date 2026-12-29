@@ -17,15 +17,15 @@ export function StatusCard({
   description,
   trend,
   trendUp,
-  cardClassName = "border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900/60",
-  valueClassName = "text-slate-900 dark:text-slate-100",
+  cardClassName = "border-border bg-surface",
+  valueClassName = "text-foreground",
 }: StatusCardProps) {
   return (
-    <div className={`rounded-xl border p-3 sm:p-3.5 transition-colors hover:border-slate-300 dark:hover:border-slate-700 ${cardClassName}`}>
-      <div className="flex items-center justify-between">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{title}</p>
+    <div className={`rounded-lg border p-3 transition-colors hover:border-border-strong ${cardClassName}`}>
+      <div className="flex items-center justify-between gap-2">
+        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{title}</p>
         {trend && (
-          <span className={`text-[10px] font-mono font-medium ${trendUp ? "text-emerald-600 dark:text-emerald-400" : "text-amber-600 dark:text-amber-400"}`}>
+          <span className={`text-[10px] font-mono tabular-nums font-medium ${trendUp ? "text-success-text" : "text-warning-text"}`}>
             {trend}
           </span>
         )}
@@ -35,7 +35,7 @@ export function StatusCard({
         {value}
       </strong>
 
-      <p className="mt-0.5 text-[11px] text-slate-500 truncate">{description}</p>
+      <p className="mt-0.5 text-[11px] text-muted truncate">{description}</p>
     </div>
   );
 }

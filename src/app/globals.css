@@ -3,18 +3,68 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  color-scheme: light;
+  --background: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F4F5;
+  --border: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --foreground: #18181B;
+  --foreground-muted: #52525B;
+  --primary: #18181B;
+  --primary-foreground: #FFFFFF;
+  --status-danger: #B91C1C;
+  --status-danger-foreground: #FFFFFF;
+  --status-danger-text: #B91C1C;
+  --status-warning: #B45309;
+  --status-warning-foreground: #FFFFFF;
+  --status-warning-text: #92400E;
+  --status-success: #15803D;
+  --status-success-foreground: #FFFFFF;
+  --status-success-text: #166534;
 }
 
 .dark {
-  --background: #020617;
-  --foreground: #f1f5f9;
+  color-scheme: dark;
+  --background: #0A0A0A;
+  --surface: #141414;
+  --surface-subtle: #1C1C1F;
+  --border: #27272A;
+  --border-strong: #3F3F46;
+  --foreground: #FAFAFA;
+  --foreground-muted: #A1A1AA;
+  --primary: #FAFAFA;
+  --primary-foreground: #0A0A0A;
+  --status-danger: #F87171;
+  --status-danger-foreground: #0A0A0A;
+  --status-danger-text: #F87171;
+  --status-warning: #FBBF24;
+  --status-warning-foreground: #0A0A0A;
+  --status-warning-text: #FBBF24;
+  --status-success: #4ADE80;
+  --status-success-foreground: #0A0A0A;
+  --status-success-text: #4ADE80;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-foreground: var(--foreground);
+  --color-muted: var(--foreground-muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--status-danger);
+  --color-danger-foreground: var(--status-danger-foreground);
+  --color-danger-text: var(--status-danger-text);
+  --color-warning: var(--status-warning);
+  --color-warning-foreground: var(--status-warning-foreground);
+  --color-warning-text: var(--status-warning-text);
+  --color-success: var(--status-success);
+  --color-success-foreground: var(--status-success-foreground);
+  --color-success-text: var(--status-success-text);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -23,22 +73,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.bg-gradient-theme::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(20, 184, 166, 0.08), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(16, 185, 129, 0.06), transparent);
-}
-
-.dark .bg-gradient-theme::before {
-  background:
-    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(20, 184, 166, 0.06), transparent),
-    radial-gradient(ellipse 60% 40% at 90% 100%, rgba(16, 185, 129, 0.04), transparent);
 }
 
 @keyframes fade-in {
@@ -53,13 +87,13 @@ body {
 }
 
 .animate-fade-in {
-  animation: fade-in 0.4s ease-out both;
+  animation: fade-in 0.3s ease-out both;
 }
 
 .animate-fade-in-delay-1 {
-  animation: fade-in 0.4s ease-out 0.1s both;
+  animation: fade-in 0.3s ease-out 0.1s both;
 }
 
 .animate-fade-in-delay-2 {
-  animation: fade-in 0.4s ease-out 0.2s both;
+  animation: fade-in 0.3s ease-out 0.2s both;
 }

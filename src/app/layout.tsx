@@ -17,32 +17,48 @@ const geistMono = Geist_Mono({
 // AUD-13: metadata-base com OpenGraph/Twitter. `metadataBase` faz o Next resolver
 // as URLs relativas (imagem OG, canonical) contra a origem real; NEXT_PUBLIC_SITE_URL
 // cobre um domínio próprio sem tocar no código.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://manutflow.vercel.app";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://manutflow.vercel.app").replace(/\/+$/, "");
+const ogImageUrl = new URL("/og-image.png", siteUrl).toString();
+const ogTitle = "ManutFlow — Gestão de Equipamentos e Ordens de Manutenção";
+const ogDescription =
+  "CMMS para controle de ativos, ordens de serviço preventivas e corretivas, SLAs dinâmicos e auditoria de eventos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ManutFlow — Gestão de Manutenção e Ordens de Serviço",
+    default: ogTitle,
     template: "%s · ManutFlow",
   },
-  description:
-    "CMMS para controle de ativos, ordens de serviço preventivas e corretivas, SLAs dinâmicos e auditoria de eventos.",
+  description: ogDescription,
   applicationName: "ManutFlow",
   keywords: ["CMMS", "manutenção industrial", "ordem de serviço", "gestão de ativos", "SLA"],
   openGraph: {
     type: "website",
     locale: "pt_BR",
     siteName: "ManutFlow",
-    title: "ManutFlow — Gestão de Manutenção e Ordens de Serviço",
-    description:
-      "CMMS para controle de ativos, ordens de serviço preventivas e corretivas, SLAs dinâmicos e auditoria de eventos.",
+    title: ogTitle,
+    description: ogDescription,
     url: siteUrl,
+    images: [
+      {
+        url: ogImageUrl,
+        width: 1200,
+        height: 630,
+        alt: ogTitle,
+        type: "image/png",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ManutFlow — Gestão de Manutenção e Ordens de Serviço",
-    description:
-      "CMMS para controle de ativos, ordens de serviço preventivas e corretivas, SLAs dinâmicos e auditoria de eventos.",
+    title: ogTitle,
+    description: ogDescription,
+    images: [
+      {
+        url: ogImageUrl,
+        alt: ogTitle,
+      },
+    ],
   },
   robots: { index: true, follow: true },
 };

@@ -7,9 +7,9 @@
 [![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-blue)](https://www.typescriptlang.org)
 [![306 testes](https://img.shields.io/badge/testes-306-green)](#qualidade--testes)
 
-Equipes de manutenção industrial controlam ativos, abrem e acompanham ordens de serviço, e precisam saber o que está atrasado — normalmente em planilhas. O ManutFlow substitui isso por um CMMS com SLA calculado em fuso, histórico de auditoria imutável e isolamento de dados entre contas.
+Minha formação técnica em Mecânica e minha experiência com manutenção me levaram a uma pergunta prática. Quando há várias ordens abertas, como identificar o que está atrasado e consultar o que já foi feito em cada equipamento? O ManutFlow reúne prazos, ativos e histórico de intervenções em um só lugar.
 
-**Projeto pessoal de portfólio**, mantido em produção contínua. O código está inteiro no repositório, com CI, testes e migrações versionadas.
+[Abrir o ManutFlow](https://manutflow.vercel.app) · [Estudo de caso](https://tharcio-portfolio.vercel.app/projetos/manutflow) · [Decisões de projeto](#decisões-de-projeto)
 
 ---
 
@@ -18,11 +18,30 @@ Equipes de manutenção industrial controlam ativos, abrem e acompanham ordens d
 **[manutflow.vercel.app](https://manutflow.vercel.app)** — na entrada, o botão **"Acessar como Gestor (Demo)"** abre
 uma sessão com ativos, ordens e histórico já cadastrados. Não precisa de cadastro.
 
+1. Confira no painel quais ordens estão fora do prazo.
+2. Abra uma ordem existente e consulte o equipamento, o status e o prazo de atendimento.
+3. Consulte o histórico para acompanhar as mudanças registradas.
+
 A sessão é criada no servidor (`POST /api/demo-login`) a partir de credenciais que só
 existem no backend: a senha não está no bundle do navegador e pode ser rotacionada
 sem redeploy. A rota limita 5 tentativas por IP por minuto.
 
 A landing é navegável sem login, com um simulador das três etapas de uma ordem.
+
+---
+
+## Decisões de Projeto
+
+Escolhas que moldam a arquitetura e que valem uma conversa técnica — cada uma tem um "por quê", não só um "o quê".
+
+| Decisão | O que foi feito | Por quê |
+|---|---|---|
+| **Isolamento por usuário em duas camadas** | Toda rota filtra por `user_id`, e o banco ainda aplica RLS com políticas de dono | Filtro na aplicação pode ser esquecido numa rota nova; a RLS é a segunda barreira que não depende do código da API |
+| **Schema versionado em migrations** | `supabase/migrations` cobre baseline, RLS, RPC, Storage e histórico | O schema nasceu no painel do Supabase, e foi justamente por isso que uma falha de isolamento passou despercebida no começo. Agora toda mudança é SQL revisável |
+| **Bucket privado com proxy autenticado** | `GET /api/photos/[...path]` confere sessão e titularidade; não há URL pública do Storage | A foto de um ativo não vaza por link compartilhado, e a exclusão fica sob controle do dono |
+| **Keep-alive com duas vias independentes** | Vercel Cron diário e GitHub Actions diário, em horários diferentes; `/api/health` consulta o banco de verdade | O projeto roda num Supabase Free Tier, que pausa após 7 dias sem conexão. O healthcheck antigo era estático e dava falso positivo — o monitor dizia "ok" com o banco já morto. A correção está no [runbook](supabase/README.md#keep-alive--por-que-o-banco-não-pode-ficar-7-dias-parado) |
+
+Vale registrar também um limite conhecido: o rate limiting é em memória, por instância. Em serverless não é um limite global — é uma mitigação, não um controle de abuso de rede.
 
 ---
 
@@ -112,22 +131,7 @@ Quatro tabelas de dados e uma técnica:
 | `service_order_history` | Auditoria append-only: sem política de `UPDATE`/`DELETE` na RLS |
 | `keep_alive` | Técnica: 1 linha gravada pelo keep-alive; sem acesso `anon`/`authenticated` |
 
-As fotos ficam no bucket privado `equipment-photos` do Supabase Storage, servidas pelo proxy `/api/photos/[...path]`. As decisões que mais moldaram o schema estão na seção seguinte.
-
----
-
-## Decisões de Projeto
-
-Escolhas que moldam a arquitetura e que valem uma conversa técnica — cada uma tem um "por quê", não só um "o quê".
-
-| Decisão | O que foi feito | Por quê |
-|---|---|---|
-| **Isolamento por usuário em duas camadas** | Toda rota filtra por `user_id`, e o banco ainda aplica RLS com políticas de dono | Filtro na aplicação pode ser esquecido numa rota nova; a RLS é a segunda barreira que não depende do código da API |
-| **Schema versionado em migrations** | `supabase/migrations` cobre baseline, RLS, RPC, Storage e histórico | O schema nasceu no painel do Supabase, e foi justamente por isso que uma falha de isolamento passou despercebida no começo. Agora toda mudança é SQL revisável |
-| **Bucket privado com proxy autenticado** | `GET /api/photos/[...path]` confere sessão e titularidade; não há URL pública do Storage | A foto de um ativo não vaza por link compartilhado, e a exclusão fica sob controle do dono |
-| **Keep-alive com duas vias independentes** | Vercel Cron diário e GitHub Actions diário, em horários diferentes; `/api/health` consulta o banco de verdade | O projeto roda num Supabase Free Tier, que pausa após 7 dias sem conexão. O healthcheck antigo era estático e dava falso positivo — o monitor dizia "ok" com o banco já morto. A correção está no [runbook](supabase/README.md#keep-alive--por-que-o-banco-não-pode-ficar-7-dias-parado) |
-
-Vale registrar também um limite conhecido: o rate limiting é em memória, por instância. Em serverless não é um limite global — é uma mitigação, não um controle de abuso de rede.
+As fotos ficam no bucket privado `equipment-photos` do Supabase Storage, servidas pelo proxy `/api/photos/[...path]`. As decisões que mais moldaram o schema estão em [Decisões de projeto](#decisões-de-projeto).
 
 ---
 
